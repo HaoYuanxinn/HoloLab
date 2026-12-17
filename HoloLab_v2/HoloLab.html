@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空间偏振全息光刻 · 光路实验台</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142e46;--gray:#546c80;--line:#dce5ea;--accent:#00796d;--blue:#206998;--teal:#ecf8f5;--bg:#f1f5f7}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.52 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1540px;width:96%;margin:0 auto 16px}
+header,.row,.actions,.brand,footer,.cap,.control,.num{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:19px 0 16px;gap:14px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;line-height:1.25;letter-spacing:1px}
+h2{font-size:16px;letter-spacing:.3px}
+h3{font-weight:600;font-size:14px}
+.sub,.small,.muted,footer{font-size:12px;color:var(--gray)}
+.sub{letter-spacing:.6px}
+.actions,.cap{flex-wrap:wrap}
+.grow{flex:1}
+button,input,select{font:inherit;color:inherit}
+button,select{border:1px solid #cedae0;border-radius:7px;background:white;padding:7px 13px;font-size:13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover{color:white;background:#005f56}
+.link{padding:0 2px;color:var(--accent);border:0;font-size:13px;background:transparent}
+.link:hover{text-decoration:underline}
+.preset select{font-weight:600}
+.panel,dialog{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #244e6610}
+.rail{padding:12px 17px 2px}
+.scroll{overflow-x:auto;scrollbar-width:thin}
+#optics{min-width:870px;max-width:1260px;margin:auto}
+#optics svg{display:block}
+.board{display:grid;grid-template-columns:clamp(274px,23.5vw,330px) minmax(0,1fr);align-items:start;gap:14px;margin-top:14px}
+aside{min-width:0;padding:16px}
+#sideTitle{margin-bottom:12px}
+.caption{color:#456478;font-size:12px;margin:3px 0 0}
+.badge{font-size:12px;font-weight:600;color:#006d62;background:#e7f6f1;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.control{justify-content:space-between;font-size:13px;font-weight:500;gap:2px}
+.num{font-size:12px;color:var(--gray);gap:4px}
+input[type=number]{background:#f7f9fb;border:1px solid var(--line);width:78px;padding:3px 5px;text-align:right;color:var(--ink);border-radius:5px;font-size:13px;font-weight:600;appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+input[type=range]{width:100%;margin:5px 0 4px;display:block;accent-color:var(--accent);height:15px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
+.knob{margin:0 0 11px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:3px;font-size:13px;padding:4px 0 10px;cursor:pointer}
+.note{font-size:12px;line-height:1.7;color:#476678;background:#f3f7fa;border-radius:7px;padding:9px 11px;margin:9px 0}
+.note strong{color:var(--ink)}
+#sideInfo{line-height:1.75;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+details{margin:8px 0}
+summary{font-weight:500;cursor:pointer;color:var(--accent);font-size:13px;padding:4px 0 8px}
+article{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:14px 0;margin-bottom:14px}
+.kpis>div{padding:0 18px;min-width:0}
+.kpis>div+div{border-left:1px solid var(--line)}
+.kpis b{font-size:clamp(21px,2vw,29px);font-weight:600;white-space:nowrap;line-height:1.4;letter-spacing:-.45px}
+.kpis>div:first-child b{color:var(--accent)}
+.kpis small{font-size:12px;color:var(--gray);padding-left:4px;font-weight:400}
+.kpis p{font-size:12px;color:var(--gray)}
+.kpis p:first-child{font-size:13px;color:#374f64}
+.kpis p:last-child{font-size:11.5px}
+nav{display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:0 18px;overflow:auto;scrollbar-width:thin}
+nav button{border:0;border-bottom:3px solid transparent;padding:13px 2px 11px;border-radius:0;background:none;white-space:nowrap;font-size:14px;color:#46637b}
+nav button[aria-pressed=true]{font-weight:600;border-color:var(--accent);color:var(--accent)}
+#view{padding:17px 20px 13px}
+.cap{justify-content:space-between;margin-bottom:8px;gap:6px}
+.seg{display:flex;gap:3px;background:#edf3f6;padding:3px;border-radius:7px;flex-wrap:wrap}
+.seg button{flex:1;border:0;padding:4px 11px;white-space:nowrap;background:none;font-size:12.5px;border-radius:5px}
+.seg button[aria-pressed=true]{color:#006a61;background:white;font-weight:600;box-shadow:0 1px 3px #324c661c}
+#controls .seg{margin:0 0 14px}
+canvas{display:block;width:100%}
+.fullmap{height:clamp(210px,18vw,285px);cursor:crosshair;touch-action:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid>div{min-width:0}
+.lineplot{height:148px}
+.smallmap{height:192px}
+#portview canvas{height:148px}
+#surface3{height:300px;background:#f4f9fb;border-radius:9px;cursor:grab;touch-action:none}
+.row label{white-space:nowrap;font-size:12px}
+.lite{color:#456478;font-size:12px;margin:9px 0}
+.legend{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:400}
+.legend:before{content:"";width:14px;height:3px;border-radius:2px;background:var(--legend)}
+.read{font-size:12px;color:#00675c;font-weight:600}
+.readout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:10px 0 14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f1f5f8;font-weight:600}
+.sheet{font-size:13px;line-height:1.85}
+.sheet h3{margin:14px 0 4px}
+.sheet p{color:#415e72;font-size:13px;margin-bottom:8px}
+.sheet li{margin-bottom:5px}
+.sheet ul{padding-left:18px}
+#notice,.warn{color:#8d4b10;background:#fff6e6;border-radius:7px;margin:10px 0;padding:10px 13px;font-size:13px}
+footer{justify-content:space-between;padding:16px 2px;flex-wrap:wrap}
+dialog{max-width:min(410px,94vw);width:400px;padding:18px;color:inherit}
+dialog::backdrop{background:#0b263b56}
+#files{display:grid;gap:8px;margin-top:15px}
+#files button{text-align:left}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:white;background:var(--ink);padding:10px 18px;border-radius:8px;z-index:20}
+@media(max-width:1050px){.kpis>div{padding:0 10px}.board{gap:10px}.grid{gap:10px}.kpis b{font-size:20px}nav{gap:14px}#view{padding:14px}.kpis p:last-child{font-size:11px}}
+@media(max-width:900px){.board{display:flex;flex-direction:column}aside,article{width:100%}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 19px;align-items:start}#controls>:is(.seg,.note,details,.row){grid-column:1/-1}#portview canvas{height:128px}.rail{padding:10px}.kpis{margin-bottom:10px}}
+@media(max-width:620px){main{width:95%}.actions{gap:6px}.actions>*{flex:1;white-space:nowrap}.preset{min-width:100%}.preset select{width:100%}.kpis{grid-template-columns:1fr 1fr;gap:12px 0}.kpis>div:nth-child(3){border:0}.grid,#controls{grid-template-columns:1fr}.rail .muted{display:none}header{padding:12px 0}.fullmap{height:195px}#view{padding:12px}nav{gap:12px;padding:0 10px}.smallmap{height:172px}.lineplot{height:154px}.sheet td{padding:6px 5px}#surface3{height:235px}h1{font-size:19px}}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#006e65"/><path d="M7 28 21 9M12 34 30 9M20 36 36 14M28 36 39 21" stroke="#aaefe1" stroke-width="2.7"/><path d="M6 21 40 26" stroke="white" stroke-width="2.5"/></svg>
+ <div><h1>空间偏振全息光刻</h1><span class="sub">小周期光栅  /  固体浸没式曝光</span></div></div>
+ <div class="actions">
+ <label class="preset"><select id="examples" aria-label="选择实验预设">
+ <option value="trace">论文光路 · 正向追迹</option><option value="ideal">图 3.9 · 180 nm 抗驻波</option>
+ <option value="zero">图 3.9 · 共面基准</option><option value="blind">对照 · 不加双孔光阑</option>
+ <option value="noecho">对照 · 无基底反射</option><option value="swap">诊断 · 交换两角试算</option>
+ <option value="custom" disabled>自定义参数</option></select></label>
+ <button id="reset">恢复默认</button>
+ <button id="load">导入参数</button><input hidden type="file" accept=".json" id="file">
+ <button class="primary" id="download">导出结果 ↓</button>
+ </div>
+</header>
+<section class="panel rail">
+<div class="row"><h2>加工光路</h2><span class="muted">点击元件调参 · 光路展开示意</span><span class="grow"></span><button class="link" id="help">论文依据与模型边界 ↗</button></div>
+<div class="scroll"><div id="optics"></div></div>
+</section>
+<div id="notice" role="alert" hidden></div>
+<div class="board">
+ <aside class="panel">
+  <div id="sideTitle"></div><div id="controls"></div>
+  <div id="portview"></div>
+  <div class="small" id="sideInfo"></div>
+ </aside>
+ <article>
+  <div class="panel kpis" id="figures"></div>
+  <section class="panel results">
+   <nav id="views">
+   <button data-view="field">胶内光场</button><button data-view="compare">抗驻波对照</button>
+   <button data-view="surface">加工形貌</button><button data-view="path">逐层追迹</button>
+   <button data-view="report">论文核对</button></nav>
+   <div id="view"></div>
+  </section>
+ </article>
+</div>
+<footer><span>吕浩 ·《基于空间偏振调制抗驻波的全息光刻小周期光栅研究》 第 2–4 章</span><span>本地计算 · 参数与结果仅保存在本机</span></footer>
+</main>
+<dialog id="exportBox">
+ <div class="row"><h2>导出本次仿真</h2><span class="grow"></span><button id="closeBox">关闭</button></div>
+ <div id="files"></div>
+</dialog>
+<div role="status" hidden id="toast"></div>
+<script>
+/* 光路与工艺模型。波长、胶厚和局部场坐标用 nm，光束与孔位用 mm。 */
+(function(G){
+'use strict';
+const pi=Math.PI,D=pi/180, {sin,cos,sqrt,exp,abs,atan2,acos,hypot}=Math;
+const defaults={lambda:325,power:50,waist:1.2,hwp:45,plate:true,shutter:true,time:70,ref:220,
+ pin:15,filter:true,spot:1.5,focus:500,diam:75,offset:0,stop:true,gap:24,size:1,stray:8,
+ theta1:35,theta2:5.375,balance:1,phase:0,coherence:1,lloyd:true,
+ mode:'trace',period:180,alpha:34.68,phi:28.16,nx:-.7156,ny:.573,npri:1.48,nliq:1.479,npr:1.8,nsub:1.48,
+ reflect:true,height:260,absorb:0,dev:5,threshold:15.4,gamma:5,rmax:36,etch:45,rate:3.33,select:1,al:40};
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), mul=(a,m)=>a.map(v=>v*m),add=(a,b)=>a.map((v,i)=>v+b[i]);
+const norm=a=>sqrt(dot(a,a)),unit=a=>mul(a,1/norm(a));
+const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x];
+const rot=([x,y,z],a)=>[x,y*cos(a)-z*sin(a),y*sin(a)+z*cos(a)],N=[0,0,1];
+function check(ok,msg){if(!ok)throw new Error(msg)}
+function source(p){
+  const beta=(p.plate?90-2*p.hwp:90)*D;
+  return {beta,s:cos(beta),v:sin(beta),open:p.shutter?p.time:0,source:p.power};
+}
+// 物镜等效焦距固定，焦面 1/e² 半径按 λ/w_in 缩放。spot 是基准输入下的假设值。
+function collimation(p){
+  const focal=p.spot*(p.lambda/defaults.lambda)*(defaults.waist/p.waist);
+  const pinT=p.filter?1-exp(-2*(p.pin/2/focal)**2):1;
+  const w=p.lambda*.001*p.focus/(pi*focal);
+  const through=1-exp(-2*(p.diam/(2*w))**2);
+  return {pinT,w,through,focal};
+}
+const quad=[[0,0],[6.1,3.5],[8.9,14.5],[2.9,11]];
+function polygon(p,sign){
+ return quad.map(([u,v])=>[(u-4.475)*p.size,(v-7.25)*p.size+sign*p.gap/2]);
+}
+function radial(p,w,x,y){
+ const rr=(x-p.offset)**2+y*y;
+ return rr>(p.diam/2)**2?0:2*exp(-2*rr/(w*w))/(pi*w*w);
+}
+// 对四边形作双线性映射，含雅可比。移除光阑时保留几何接收窗口，另外引入可调散射背景。
+function port(p,w,sign){
+ const [a,b,c,d]=polygon(p,sign),m=32;
+ let sum=0;
+ for(let i=0;i<m;i++)for(let j=0;j<m;j++){
+   const u=(i+.5)/m,v=(j+.5)/m;
+   const dx=b[0]-a[0],dy=b[1]-a[1],gx=d[0]-a[0],gy=d[1]-a[1];
+   const ex=c[0]-b[0]-d[0]+a[0],ey=c[1]-b[1]-d[1]+a[1];
+   const jac=abs((dx+v*ex)*(gy+u*ey)-(dy+v*ey)*(gx+u*ex));
+   sum+=jac*radial(p,w,a[0]+u*dx+v*gx+u*v*ex,a[1]+u*dy+v*gy+u*v*ey);
+ }
+ return sum/(m*m)
+}
+function train(p){
+ const a=source(p),b=collimation(p),mask=p.stop?p:{...p,gap:defaults.gap,size:1};
+ check(mask.gap>=14.5*mask.size,'两孔包络重叠。请增大孔心间距或缩小通孔。');
+ const up=p.power*b.pinT*port(mask,b.w,1),down=p.power*b.pinT*port(mask,b.w,-1);
+ const theta=90-2*(p.theta1-p.theta2);
+ check(p.theta1>=p.theta2&&p.theta1<=45&&p.theta2>=0,'镜组要求 0° ≤ θ₂ ≤ θ₁ ≤ 45°。');
+ return {...a,...b,up,down,theta,ports:[p.lloyd?up*p.balance:0,down]};
+}
+function refract(k,E,n,N1,N2,where){
+ const ci=-dot(k,n),q=N1/N2,ct2=1-q*q*(1-ci*ci);
+ check(ci>1e-8,where+' 入射方向越过工作面，请检查角度。');
+ check(ct2>1e-10,where+' 发生全反射或达到临界角，当前传播波模型不计算倏逝场。');
+ const ct=sqrt(ct2),kt=add(mul(k,q),mul(n,q*ci-ct));
+ const axis=cross(k,n),s=norm(axis)<1e-10?[0,1,0]:unit(axis);
+ const p=cross(s,k),pt=cross(s,kt);
+ const ts=2*N1*ci/(N1*ci+N2*ct),tp=2*N1*ci/(N2*ci+N1*ct);
+ const et=add(mul(s,ts*dot(E,s)),mul(pt,tp*dot(E,p)));
+ const T=dot(et,et)/dot(E,E)*N2*ct/(N1*ci);
+ return {k:kt,E:et,T,i:acos(Math.min(1,ci))/D,t:acos(Math.min(1,ct))/D};
+}
+function reflect(k,E,n,m){
+ const kr=[k[0],k[1],-k[2]],ci=-k[2],ct2=1-(n/m)**2*(1-ci*ci);
+ check(ct2>=0,'胶与基底界面达到全反射区，超出该实系数模型。请减小旋转角或提高基底折射率。');
+ const ct=sqrt(ct2),rs=(n*ci-m*ct)/(n*ci+m*ct),rp=(m*ci-n*ct)/(m*ci+n*ct);
+ const s=unit(cross(k,N)),r=add(mul(s,rs*dot(E,s)),mul(cross(s,kr),rp*dot(E,cross(s,k))));
+ return {kr,r,rs,rp};
+}
+// 正向模式依次经过三个折射界面。坐标绕 x 轴转 -φ，转入以基底为 xy 面的坐标系。
+function trace(p,t,sign){
+ const u=t.theta*D,k=[sign*sin(u),0,-cos(u)],E=[sign*cos(u)*t.v,t.s,sin(u)*t.v];
+ check(p.nx**2+p.ny**2<1,'主面法向量无实数 z 分量，需 Nx² + Ny² < 1。');
+ const side=[sign*p.nx,p.ny,sqrt(1-p.nx**2-p.ny**2)];
+ const prism=refract(k,E,side,1,p.npri,'空气 → 棱镜');
+ const mismatch=dot(prism.k,[-side[0],side[1],side[2]]);
+ const liquid=refract(rot(prism.k,-p.phi*D),rot(prism.E,-p.phi*D),N,p.npri,p.nliq,'棱镜 → 浸没液');
+ const film=refract(liquid.k,liquid.E,N,p.nliq,p.npr,'浸没液 → 光刻胶');
+ const K=film.k,pol=unit(film.E),alpha=atan2(-K[1],-K[2])/D;
+ return {K,pol,alpha,period:p.lambda/(2*p.npr*abs(K[0])),mismatch,T:prism.T*liquid.T*film.T,layers:[{k,E,T:1},prism,liquid,film]};
+}
+// §3.4 为固定条纹周期的胶内对照。β=0 对应论文设定，允许叠加正交偏振偏差。
+function ideal(p,t,sign,alpha,P){
+ const x=p.lambda/(2*p.npr*P),a=alpha*D;
+ check(x<1,'给定波长、周期和胶折射率不支持该传播方向。');
+ const c=sqrt(1-x*x),K=[sign*x,-c*sin(a),-c*cos(a)],E=[0,cos(a),-sin(a)];
+ const pol=add(mul(E,t.s),mul(cross(K,E),sign*t.v));
+ return {K,pol,alpha,period:P,T:1};
+}
+function mVal(p,alpha,P){
+ const {K,pol}=ideal(p,{s:1,v:0},1,alpha,P);
+ const {r}=reflect(K,pol,p.npr,p.nsub);
+ return abs(dot(r,pol))
+}
+function scan(p,P){
+ const step=.05,curve=[]; let a=0,m=Infinity;
+ for(let i=0;i<=1100;i++){
+   const x=i*step;let y;
+   try{y=mVal(p,x,P)}catch(e){break}
+   if(y<m){a=x;m=y}
+   if(i%4===0)curve.push([x,y]);
+ }
+ check(curve.length>0,'当前组合在基底上没有可用的传播解。');
+ const anchor=a;
+ for(let i=-50;i<=50;i++){
+   const x=anchor+.0005*i;
+   if(x<0)continue;
+   let y;try{y=mVal(p,x,P)}catch(e){continue}
+   if(y<m){a=x;m=y}
+ }
+ return {curve,opt:a,min:m,base:curve[0][1]};
+}
+// 固定第二调节镜，其余参数保持不变。先搜索有效传播区间，再按周期残差二分。
+function aim(p,target=180){
+ let prev=null;
+ const evalAt=theta1=>{
+   const v={...p,theta1,mode:'trace'},t={...source(v),theta:90-2*(theta1-p.theta2)};
+   const ray=trace(v,t,1);
+   if(p.reflect)reflect(ray.K,ray.pol,p.npr,p.nsub);
+   return ray.period-target;
+ };
+ for(let j=0;j<=450;j++){
+  const x=p.theta2+(45-p.theta2)*j/450;
+  let y;try{y=evalAt(x)}catch(e){prev=null;continue}
+  if(Math.abs(y)<1e-9)return x;
+  if(prev&&y*prev.y<0){
+   let lo=prev.x,hi=x;
+   for(let k=0;k<42;k++){
+    const mid=(lo+hi)/2;
+    if(evalAt(mid)*prev.y>0)lo=mid;else hi=mid;
+   }
+   return (lo+hi)/2;
+  }
+  prev={x,y};
+ }
+ throw Error('固定 θ₂ 时未找到满足目标周期的传播解。');
+}
+const baseline=train(defaults);
+const T0=trace(defaults,baseline,1).T;
+const baseFlux=(baseline.up+baseline.down)*T0;
+function solve(p){
+ const t=train(p),arms=[1,-1].map((sign,j)=>{
+   const ray=p.mode==='trace'?trace(p,t,sign):ideal(p,t,sign,p.alpha,p.period);
+   const {K,pol}=ray,refl=p.reflect?reflect(K,pol,p.npr,p.nsub):{kr:[K[0],K[1],-K[2]],r:[0,0,0],rs:0,rp:0};
+   const power=t.ports[j]*(p.mode==='trace'?ray.T:T0);
+   return {...ray,...refl,power,amp:sqrt(power/baseFlux*p.ref)};
+ });
+ const [a,b]=arms,period=a.period,alpha=a.alpha,sweep=scan(p,period);
+ const I0=a.amp**2+b.amp**2,bg=p.stop?0:I0*p.stray/100;
+ const zPeriod=p.lambda/(2*p.npr*abs(a.K[2])),M=abs(dot(a.pol,a.r)),ratio=sweep.base>1e-10?M/sweep.base:null;
+ const vis=I0>0?2*a.amp*b.amp*abs(dot(a.pol,b.pol))*p.coherence/I0:0;
+ const dose=I0*t.open/1000,kx=pi/period,kz=pi/zPeriod;
+ const aa=dot(a.pol,a.pol)*a.amp**2+dot(b.pol,b.pol)*b.amp**2;
+ const bb=dot(a.r,a.r)*a.amp**2+dot(b.r,b.r)*b.amp**2;
+ const ab=dot(a.pol,a.r)*a.amp**2+dot(b.pol,b.r)*b.amp**2;
+ const fac=2*a.amp*b.amp*p.coherence;
+ const cross1=fac*dot(a.pol,b.pol),cross2=fac*dot(a.r,b.r),cross3=fac*dot(a.pol,b.r),cross4=fac*dot(a.r,b.pol);
+ // 入射场与反射场以 z=0 基底为相位参考。对称两臂有相同 ky，横向交叉项可分离。
+ function row(z){
+  const att=p.absorb/(1000*abs(a.K[2]));
+  const di=exp(-att*(p.height-z)),dr=exp(-att*(p.height+z)),w=sqrt(di*dr),u=2*kz*z;
+  return [aa*di+bb*dr+2*ab*w*cos(u)+bg*di,
+    cross1*di+cross2*dr+(cross3+cross4)*w*cos(u),(cross3-cross4)*w*sin(u)];
+ }
+ function intensity(x,z){const [A,B,C]=row(z),u=2*kx*x+p.phase*D;return Math.max(0,A+B*cos(u)+C*sin(u))}
+ function phase(x,z){ // Ey, 正负传播方向以基片为参考
+  let re=0,im=0;
+  for(let j=0;j<2;j++){
+   const arm=arms[j],u=(j===0?1:-1)*(kx*x+p.phase*D/2),att=p.absorb/(2000*abs(a.K[2]));
+   for(let s of [-1,1]){
+    const v=arm.amp*(s<0?arm.pol:arm.r)[1]*exp(-att*(p.height+s*z));
+    re+=v*cos(u+s*kz*z);im+=v*sin(u+s*kz*z)
+   }
+  }
+  return hypot(re,im)>1e-7?atan2(im,re):NaN
+ }
+ return {p,t,arms,period,alpha,sweep,I0,dose,bg,zPeriod,M,ratio,vis,row,intensity,phase};
+}
+// 正胶显影从顶面逐层推进。只有上一层已溶解，下一层才可接触显影液。
+function process(S,n=401,m=131){
+ const p=S.p,dx=1000/(n-1),dz=p.height/(m-1);
+ const xs=Array.from({length:n},(_,i)=>i*dx-500),zs=Array.from({length:m},(_,j)=>j*dz);
+ const I=new Float64Array(n*m),A=xs.map(x=>cos(2*pi*x/S.period+p.phase*D)),B=xs.map(x=>sin(2*pi*x/S.period+p.phase*D));
+ let peak=0;
+ for(let j=0;j<m;j++){
+  const [aa,bb,cc]=S.row(zs[j]);
+  for(let i=0;i<n;i++){
+   const y=Math.max(0,aa+bb*A[i]+cc*B[i]);I[j*n+i]=y;
+   if(y>peak)peak=y;
+  }
+ }
+ const left=[],quartz=[];let v0=Infinity,v1=-Infinity;
+ for(let i=0;i<n;i++){
+  let remain=p.height,time=p.dev;
+  for(let j=m-1;j>0&&time>0;j--){
+   const dose=(I[j*n+i]+I[(j-1)*n+i])*.5*S.t.open/1000;
+   if(dose<=1e-12)break;
+   const rate=p.rmax/(1+(p.threshold/dose)**p.gamma);
+   const dist=Math.min(dz,rate*time);
+   remain-=dist;time-=dist/rate;
+   if(dist<dz)break;
+  }
+  remain=Math.max(0,remain);left.push(remain);
+  quartz.push(-Math.max(0,p.rate*p.etch-remain*p.select));
+  v0=Math.min(v0,remain);v1=Math.max(v1,remain);
+ }
+ const depth=v1-v0,quartzDepth=Math.max(...quartz)-Math.min(...quartz);
+ return {I,n,m,xs,zs,peak,left,quartz,depth,quartzDepth};
+}
+G.Holo={defaults,source,collimation,polygon,radial,port,train,refract,reflect,trace,ideal,scan,mVal,solve,process,unit,dot,baseFlux,aim};
+})(typeof window==='undefined'?globalThis:window);
+
+</script>
+<script>
+/* Optical path of the Lloyd-mirror interference system, after Fig. 3.14–3.15.
+   Diagram coordinates are unfolded for legibility, not a metrical ray trace. */
+(() => {
+  'use strict';
+  const bounds=[0,126,249,376,502,620,874,994,1160];
+  const labels=['氦镉激光器','半波片与快门','空间滤波','扩束准直','双孔光阑','调节镜组与洛埃镜','棱镜与浸没层','曝光显影'];
+  const fmt=(x,n=2)=>Number.isFinite(+x)?String(+Number(x).toFixed(n)):'—';
+  const mirror=(x,y,length,angle,back)=>`
+    <g transform="translate(${x},${y}) rotate(${angle}) scale(1,${back})">
+      <rect x="${-length/2}" width="${length}" height="7" rx="1" fill="url(#or-steel)" stroke="#435773"/>
+      <path d="M${-length/2} 0h${length}" stroke="#40b8cc" stroke-width="2.5"/>
+      <path d="M${-length/2+3} 2h${length-6}" stroke="#eefbff"/>
+    </g>`;
+  window.opticRail=(target,p,selected,onSelect)=>{
+    const theta=90-2*(p.theta1-p.theta2);
+    const open=p.shutter!==false, filtered=p.filter!==false, plate=p.plate!==false, lloyd=p.lloyd!==false;
+    const vals=[fmt(p.lambda)+' nm · '+fmt(p.power)+' mW',open?(plate?fmt(p.hwp)+'°':'无波片')+' · '+fmt(p.time)+' s':'快门关闭',
+      filtered?'针孔 Ø '+fmt(p.pin)+' μm':'已旁路','f = '+fmt(p.focus??500)+' mm',p.stop?'分波前':'已移除',
+      lloyd?'θᵢₙ = '+fmt(theta)+'°':'仅直射臂',p.mode==='ideal'?'胶内目标':'φ = '+fmt(p.phi)+'°','AZ MiR 701'];
+    const active=document.activeElement;
+    const hadFocus=target.contains(active);
+    const opacity=Math.min(1,Math.sqrt(Math.max(0,p.power)/50));
+    const showBeam=p.time>0&&open?opacity:0;
+    const focusAperture=Math.min(6,Math.max(0,p.pin/5));
+    target.innerHTML=`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 176" width="100%" role="group" aria-label="全息曝光光路展开示意，可选择各模块" style="display:block;font-family:inherit;user-select:none">
+    <defs>
+      <linearGradient id="or-steel" x2="0" y2="1">
+        <stop stop-color="#45546b"/><stop offset=".19" stop-color="#8292a7"/><stop offset=".46" stop-color="#4a5d76"/><stop offset=".84" stop-color="#2c3d55"/><stop offset="1" stop-color="#516982"/>
+      </linearGradient>
+      <linearGradient id="or-chrome" x2="0" y2="1">
+        <stop stop-color="#8399b1"/><stop offset=".28" stop-color="#e4f1f8"/><stop offset=".6" stop-color="#93abc3"/><stop offset=".9" stop-color="#5c7088"/><stop offset="1" stop-color="#b7c7d7"/>
+      </linearGradient>
+      <linearGradient id="or-glass">
+        <stop stop-color="#6aafcf" stop-opacity=".85"/><stop offset=".37" stop-color="#dcfbff" stop-opacity=".84"/><stop offset="1" stop-color="#61bbd6" stop-opacity=".69"/>
+      </linearGradient>
+      <linearGradient id="or-face" x2="1" y2=".65">
+        <stop stop-color="#8ccbe2"/><stop offset=".65" stop-color="#e9fafd"/><stop offset="1" stop-color="#85cfdb"/>
+      </linearGradient>
+      <linearGradient id="or-uv" x2="0" y2="1">
+        <stop stop-color="#6963ee" stop-opacity=".10"/><stop offset=".5" stop-color="#6a5bea" stop-opacity=".33"/><stop offset="1" stop-color="#6963ee" stop-opacity=".10"/>
+      </linearGradient>
+      <style>
+        .or-key{cursor:pointer}
+        .or-key:focus{outline:none}
+        .or-key:hover .or-zone{fill:#009f8f;fill-opacity:.045}
+        .or-key:focus-visible .or-zone{stroke:#007d72;stroke-width:2;stroke-dasharray:5 3}
+        .or-key:hover .or-name{fill:#007d72}
+      </style>
+    </defs>
+    <g pointer-events="none">
+      ${bounds.slice(0,-1).map((x,i)=>i===selected?
+        `<rect x="${x+2}" y="2" width="${bounds[i+1]-x-4}" height="172" rx="11" fill="#eaf8f5" stroke="#8ccfc4"/>`:'').join('')}
+      <path d="M20 61H638" stroke="#a5b3c6" stroke-dasharray="3 5"/>
+      <!-- Laser housing, cooling fins and exit tube -->
+      <g transform="translate(23 61)">
+        <rect x="6" y="18" width="58" height="5" rx="2" fill="#344962"/>
+        <path d="M3 -19l6 -5h62l-5 5z" fill="#99aabe"/>
+        <path d="M66 -19l5 -5v38l-5 5z" fill="#263b52"/>
+        <rect y="-20" width="66" height="39" rx="3" fill="url(#or-steel)" stroke="#42546a"/>
+        <path d="M4 -15H62" stroke="#cbd9ea" opacity=".8"/>
+        <rect x="4" y="-9" width="56" height="19" rx="1" fill="#263b52"/>
+        <text x="32" y="4" font-size="10.5" font-weight="600" text-anchor="middle" fill="#e0edff">He–Cd</text>
+        <circle cx="57" cy="14" r="1.8" fill="${p.power>0?'#55e4bc':'#8292a7'}"/>
+        <rect x="66" y="-12" width="11" height="24" rx="1.5" fill="url(#or-chrome)" stroke="#576d84"/>
+        <rect x="77" y="-8" width="7" height="16" rx="1" fill="url(#or-steel)"/>
+      </g>
+      <!-- Half-wave plate and shutter -->
+      <g opacity="${plate?1:.16}">
+      <ellipse cx="165" cy="61" rx="10" ry="29" fill="url(#or-steel)" stroke="#455b78"/>
+      <ellipse cx="168" cy="61" rx="9.4" ry="28" fill="url(#or-glass)" stroke="#3e8aab"/>
+      <path d="M168 37Q180 58 168 85" fill="none" stroke="white" stroke-width="1.6"/>
+      <path d="M159 70L177 52" stroke="#287d9a" stroke-width="1.5"/>
+      </g><g transform="translate(210 61)">
+        <rect x="-7" y="-26" width="14" height="52" rx="2" fill="url(#or-steel)"/>
+        <rect x="-4" y="-8" width="11" height="16" fill="#c1ced9"/>
+        <rect x="-7" y="-6" width="14" height="12" fill="${showBeam?'#f7fbfe':'#33435c'}"/>
+        <rect x="-8" y="-31" width="16" height="8" rx="2" fill="#475c76"/>
+        <circle cy="-27" r="2" fill="${showBeam?'#54dec8':'#9aaec5'}"/>
+      </g>
+      <!-- Microscope objective and pinhole -->
+      <g transform="translate(268 61)" stroke="#536780">
+        <rect y="-17" width="30" height="34" rx="2" fill="url(#or-steel)"/>
+        <path d="M29 -16L42 -10V10L29 16Z" fill="url(#or-chrome)"/>
+        <rect x="39" y="-12" width="6" height="24" rx="1" fill="url(#or-steel)"/>
+        <rect x="4" y="-17" width="4" height="34" fill="#46b6ad" stroke="none"/>
+        <path d="M11 -16V16M14 -16V16M17 -16V16M20 -16V16M23 -16V16" stroke="#233349" opacity=".6"/>
+        <ellipse cx="45" cy="0" rx="3.5" ry="9" fill="url(#or-glass)"/>
+      </g>
+      <g fill="url(#or-steel)" opacity="${filtered?1:.12}">
+        <rect x="351" y="33" width="6" height="${28-focusAperture}" rx="1"/>
+        <rect x="351" y="${61+focusAperture}" width="6" height="${28-focusAperture}" rx="1"/>
+      </g>
+      <g opacity="${opacity}">
+        <path d="M107 61H203" stroke="#7064ee" stroke-width="7" opacity=".19"/>
+        <path d="M107 61H203" stroke="#6143dc" stroke-width="2.5"/>
+      </g>
+      <g opacity="${showBeam}">
+        <path d="M203 61H268" stroke="#7064ee" stroke-width="7" opacity=".19"/>
+        <path d="M203 61H268" stroke="#6143dc" stroke-width="2.5"/>
+        <path d="M314 53L354 61L314 69Z" fill="#6a54e8" fill-opacity=".28" stroke="#7664ec"/>
+        <path d="M354 61L438 29H561V93H438Z" fill="url(#or-uv)"/>
+        <path d="M354 61L438 29H561M354 61L438 93H561" stroke="#7868ee" stroke-width="1.3" fill="none"/>
+        <path d="M354 61H561" stroke="#7868ee" stroke-width="1.4"/>
+        <path d="M354 61L438 45H561M354 61L438 77H561" stroke="#7868ee" stroke-width="1.3" fill="none"/>
+      </g>
+      <path d="M438 24C421 34 421 88 438 98C455 88 455 34 438 24Z" fill="url(#or-glass)" stroke="#3985a7" stroke-width="1.6"/>
+      <path d="M437 28C425 42 425 80 437 94" fill="none" stroke="white" stroke-width="2"/>
+      <g opacity="${p.stop?1:.12}" fill="url(#or-steel)" stroke="#374b66">
+        <rect x="554" y="20" width="14" height="20" rx="1.5"/>
+        <rect x="554" y="50" width="14" height="22" rx="1.5"/>
+        <rect x="554" y="82" width="14" height="20" rx="1.5"/>
+      </g>
+      <!-- The upper beam reflects at the Lloyd mirror, the lower beam goes directly to the prism. -->
+      <g fill="none" stroke-linejoin="round" opacity="${showBeam}">
+        ${p.stop?'':'<path d="M561 29H637L719 111 864 55" stroke="#7764ef" stroke-width="36" opacity=".08"/>'}
+        <path d="M561 45H657L708 96 852 52${lloyd?' 906 60 930 63':''}" stroke="#7553f6" stroke-width="6" opacity=".28"/>
+        <path d="M561 77H734.25L768.25 111 906 69 930 63" stroke="#4a7dfa" stroke-width="6" opacity=".28"/>
+        <path d="M561 45H657L708 96 852 52${lloyd?' 906 60 930 63':''}" stroke="#7546dc" stroke-width="2.1"/>
+        <path d="M561 77H734.25L768.25 111 906 69 930 63" stroke="#3667e8" stroke-width="2.1"/>
+        <path d="M596 41l8 4-8 4z M785 68l8 1-6 6z" fill="#7546dc"/>
+        <path d="M596 73l8 4-8 4z M840 85l8 1-6 6z" fill="#3667e8"/>
+      </g>
+      ${mirror(695.63,61,111,22.5,-1)}
+      ${mirror(738.12,103.5,86,14,1)}
+      <g opacity="${lloyd?1:.12}">${mirror(852,52,38,-4.3,-1)}</g>
+      <g fill="#526b84" font-size="11.5" text-anchor="middle" font-weight="500">
+        <text x="713" y="38">M₁</text>
+        <text x="796" y="112">M₂</text>
+        <text x="842" y="33">洛埃镜</text>
+      </g>
+      <!-- Main prism faces and liquid / resist stack, shown edge-on. -->
+      <path d="M898 62L930 26 930 100Z" fill="url(#or-face)" fill-opacity=".72" stroke="#3c90b2" stroke-width="1.6"/>
+      <path d="M898 62L888 56 920 20 930 26Z" fill="#d5f3fc" stroke="#3c90b2"/>
+      <path d="M888 56V66L920 95 930 100 898 62Z" fill="#8fc3dc" fill-opacity=".67" stroke="#3c90b2"/>
+      <g opacity="${showBeam}" fill="none" stroke-width="2">
+        <path d="M894 58L906 60 935 63" stroke="#7546dc" opacity="${lloyd?1:0}"/>
+        <path d="M894 73L906 69 935 63" stroke="#3667e8"/>
+      </g>
+      <path d="M933 28V97" stroke="#48bece" stroke-width="3"/>
+      <path d="M937 28V97" stroke="#e29934" stroke-width="4"/>
+      <rect x="940" y="22" width="8" height="81" fill="url(#or-glass)" stroke="#4f8aa3" rx="1"/>
+      <path d="M953 60L1022 31M953 66L1009 88" stroke="#90a7b7" stroke-dasharray="4 4"/>
+      <!-- Enlarged grating cross section, schematic only. -->
+      <g stroke-linejoin="round">
+        <path d="M1011 78L1043 52H1143L1111 78Z" fill="#cae3f2" stroke="#5686a3"/>
+        <path d="M1011 78H1111V91H1011Z" fill="#a8cddd" stroke="#5686a3"/>
+        <path d="M1111 78L1143 52V65L1111 91Z" fill="#79abc6" stroke="#5686a3"/>
+        ${Array.from({length:6},(_,i)=>`
+          <g transform="translate(${1012+i*18} 77)" stroke="#186e76" stroke-width=".85">
+            <path d="M0 0V-22L32 -48H41V-26L9 0Z" fill="#45969d"/>
+            <path d="M0 0H9V-22H0Z" fill="#5ab9b6"/>
+            <path d="M0 -22L32 -48H41L9 -22Z" fill="#a9ece1"/>
+          </g>`).join('')}
+      </g>
+    </g>
+    ${labels.map((name,i)=>{
+      const x=bounds[i],w=bounds[i+1]-x,c=x+w/2,sel=selected===i;
+      return `<g role="button" class="or-key" tabindex="0" aria-label="${name}，${vals[i]}" aria-pressed="${sel}" data-stage="${i}">
+        <rect class="or-zone" x="${x+2}" y="2" width="${w-4}" height="172" rx="11" fill="transparent"/>
+        <text x="${x+12}" y="20" font-size="11" fill="${sel?'#007d72':'#8499ac'}" font-weight="600">0${i+1}</text>
+        <text class="or-name" x="${c}" y="140" text-anchor="middle" font-size="14.5" font-weight="600" fill="${sel?'#007d72':'#1e3751'}">${name}</text>
+        <text x="${c}" y="161" text-anchor="middle" fill="${sel?'#067567':'#5a7187'}" font-size="12.5" style="font-variant-numeric:tabular-nums">${vals[i]}</text>
+      </g>`;
+    }).join('')}
+    </svg>`;
+    target.querySelectorAll('[data-stage]').forEach(el=>{
+      const idx=Number(el.dataset.stage);
+      el.addEventListener('click',()=>onSelect(idx));
+      el.addEventListener('keydown',e=>{
+        const dir=({ArrowRight:1,ArrowLeft:-1})[e.key];
+        if(e.key!==' '&&e.key!=='Enter'&&!dir)return;
+        e.preventDefault();
+        onSelect((idx+(dir||0)+labels.length)%labels.length);
+      });
+      if(hadFocus&&idx===selected)el.focus({preventScroll:true});
+    });
+  };
+})();
+
+</script>
+<script>
+/* 原生 Canvas 绘图，无网络依赖。 */
+window.PlotLab=(()=>{
+const ink='#50697c',teal='#008477',blue='#5268c5',orange='#c26621',pi=Math.PI;
+const pal=[[14,22,61],[33,58,126],[22,109,161],[18,167,176],[90,209,159],[211,232,116],[255,200,72],[249,113,58],[173,33,60]];
+const phasePal=[[40,42,106],[61,134,187],[181,227,225],[245,242,216],[248,168,96],[170,60,82],[40,42,106]];
+const resPal=[[10,23,48],[20,90,125],[15,164,170],[158,226,186],[254,233,139]];
+function colors(pal) {
+ return Array.from({length:256},(_,j)=>{
+   const q=(pal.length-1)*j/255,i=Math.min(pal.length-2,Math.floor(q));
+   return pal[i].map((v,k)=>Math.round(v+(q-i)*(pal[i+1][k]-v)));
+ })
+}
+const fire=colors(pal),phase=colors(phasePal),ice=colors(resPal);
+function base(id){
+ const cv=document.getElementById(id),w=Math.round(cv.clientWidth),h=Math.round(cv.clientHeight);
+ const ratio=Math.min(2,window.devicePixelRatio||1);
+ cv.width=w*ratio;cv.height=h*ratio;
+ const c=cv.getContext('2d');c.scale(ratio,ratio);c.lineJoin='round';c.lineCap='round';c.font='11.5px "Segoe UI","Microsoft YaHei",sans-serif';c.textBaseline='middle';
+ const text=(t,x,y,align='left',color=ink)=>{c.fillStyle=color;c.textAlign=align;c.fillText(t,x,y)};
+ const line=(x,y,x1,y1,color='#e0e8ee',lw=1)=>{c.lineWidth=lw;c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(x1,y1);c.stroke()};
+ return {cv,w,h,c,text,line}
+}
+const label=x=>String(+x.toFixed(Math.abs(x)<1?3:1));
+function image(n,m,value,lo,hi,lut){
+ const buffer=document.createElement('canvas');buffer.width=n;buffer.height=m;
+ const ctx=buffer.getContext('2d'),data=ctx.createImageData(n,m);
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+   const q=value(i,m-1-j),k=(j*n+i)*4;
+   const a=Number.isFinite(q)?lut[Math.max(0,Math.min(255,Math.round(255*(q-lo)/(hi-lo))))]:[202,210,216];
+   data.data[k]=a[0];data.data[k+1]=a[1];data.data[k+2]=a[2];data.data[k+3]=255;
+ }
+ ctx.putImageData(data,0,0);return buffer
+}
+function heat(id,F,fn,lo,hi,opt={}){
+ const {cv,w,h,c,text,line}=base(id),L=45,T=10,W=w-L-(opt.noScale?12:68),H=h-42;
+ const lut=opt.phase?phase:fire;
+ const buffer=image(F.n,F.m,fn,lo,hi,lut);
+ c.imageSmoothingEnabled=!opt.phase;c.drawImage(buffer,L,T,W,H);
+ const count=w<470?2:4;
+ for(let i=0;i<=count;i++){
+  let u=i/count; text(label(-500+1000*u),L+u*W,T+H+11,'center')
+ }
+ for(let j=0;j<=2;j++)text(label(F.zs.at(-1)*j/2),L-6,T+H*(1-j/2),'right');
+ text('x / nm',L+W/2,h-6,'center');c.save();c.translate(6,T+H/2);c.rotate(-Math.PI/2);text(opt.yname||'z / nm',0,0,'center');c.restore();
+ if(!opt.noScale){
+ const b=L+W+13;
+ for(let j=0;j<256;j++){c.fillStyle='rgb('+lut[j]+')';c.fillRect(b,T+H*(1-(j+1)/256),9,H/256+1)}
+ for(let i=0;i<3;i++)text(label(hi-(hi-lo)*i/2),b+14,T+H*i/2);
+ }
+ if(opt.probe){
+   const x=L+opt.probe.i/(F.n-1)*W,y=T+(1-opt.probe.j/(F.m-1))*H;
+   c.setLineDash([5,4]);line(x,T,x,T+H,'#ffffffca',1.25);line(L,y,L+W,y,'#ffffffca',1.25);c.setLineDash([]);
+   c.strokeStyle='white';c.lineWidth=2;c.beginPath();c.arc(x,y,4,0,2*pi);c.stroke();
+   function pick(e){
+     let r=cv.getBoundingClientRect(),u=(e.clientX-r.left-L)/W,v=1-(e.clientY-r.top-T)/H;
+     if(u<0||u>1||v<0||v>1)return;
+     opt.pick(Math.round((F.n-1)*u),Math.round((F.m-1)*v))
+   }
+   cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pick(e)};
+   cv.onpointermove=e=>{if(e.buttons)pick(e)};
+ }
+}
+function lineplot(id,curves,xmin,xmax,lo,hi,xlabel,cursor=null,marker=null){
+ const {c,w,h,text,line}=base(id),L=39,T=11,W=w-L-18,H=h-44;
+ const x=u=>L+W*(u-xmin)/(xmax-xmin),y=v=>T+H-H*(v-lo)/(hi-lo);
+ for(let i=0;i<=3;i++){
+   const v=lo+i/3*(hi-lo);
+   line(L,y(v),L+W,y(v));text(label(v),L-6,y(v),'right')
+ }
+ for(let i=0;i<=4;i++){const u=xmin+(xmax-xmin)*i/4;text(label(u),x(u),T+H+12,'center')}
+ text(xlabel,L+W/2,h-6,'center');
+ c.save();c.beginPath();c.rect(L-1,T-2,W+2,H+4);c.clip();
+ if(cursor!=null){c.setLineDash([4,3]);line(x(cursor),T,x(cursor),T+H,'#8b9ab3');c.setLineDash([])}
+ for(const [xs,ys,color,style] of curves){
+  c.beginPath();c.lineWidth=1.9;c.strokeStyle=color;
+  if(style)c.setLineDash([5,3]);
+  let first=true;
+  for(let i=0;i<xs.length;i++)if(Number.isFinite(ys[i])){
+     if(first)c.moveTo(x(xs[i]),y(ys[i]));else c.lineTo(x(xs[i]),y(ys[i]));first=false
+  }else first=true;
+  c.stroke();c.setLineDash([]);
+ }
+ if(marker){c.fillStyle=orange;c.beginPath();c.arc(x(marker[0]),y(marker[1]),4.2,0,pi*2);c.fill()}
+ c.restore()
+}
+function footprint(id,S,stage){
+ const {c,w,h,text}=base(id),{p,t}=S,H=h-23,W=Math.min(w,H*1.44),L=(w-W)/2,Q=stage===2?Math.max(p.pin*.7,3*t.focal):stage===0||stage===1?2*p.waist:Math.max(40,p.diam/2);
+ function inside(x,y,q){let z=false;for(let i=0,j=q.length-1;i<q.length;j=i++){
+   const [x0,y0]=q[j],[x1,y1]=q[i];if((y1>y)!=(y0>y)&&x<(x0-x1)*(y-y1)/(y0-y1)+x1)z=!z
+ }return z}
+ const up=Holo.polygon(p,1),dn=Holo.polygon(p,-1);
+ function value(i,j){
+   const x=(i/249-.5)*2*Q*W/H,y=(j/179-.5)*2*Q;
+   if(p.power===0)return 0;
+   if(stage<2)return Math.exp(-2*(x*x+y*y)/p.waist**2);
+   if(stage===2)return p.filter&&Math.hypot(x,y)>p.pin/2?0:Math.exp(-2*(x*x+y*y)/t.focal**2);
+   const shape=stage<4||!p.stop?1:inside(x,y,up)?(stage===5?(p.lloyd?p.balance:0):1):inside(x,y,dn)?1:0;
+   return shape*Holo.radial(p,t.w,x,y)*pi*t.w*t.w/2;
+ }
+ c.drawImage(image(250,180,value,0,1,ice),L,0,W,H);
+ text('±'+label(Q)+(stage===2?' μm':' mm')+'  ·  纵向范围',w/2,h-9,'center');
+}
+function surface(id,S,F,layer,yaw,tilt,change){
+ const {cv,w,h,c,text,line}=base(id),isFilm=layer==='film',metal=layer==='metal';
+ const values=isFilm?F.left:F.quartz,baseZ=isFilm?0:Math.min(...values),th=metal?S.p.al:0;
+ const H=Math.max(120,Math.max(...values)-baseZ+th);
+ const a=yaw*pi/180,b=tilt*pi/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ const depth=360,u=Math.min((w-55)/(1000*ca+depth*sa),(h-50)/((1000*sa+depth*ca)*sb+(H+24)*cb));
+ const q=(x,y,z)=>[w/2+(x*ca+y*sa)*u,h/2+((-y*ca+x*sa)*sb-(z-baseZ-H/2+10)*cb)*u];
+ const path=(pts,color,stroke)=>{
+   c.beginPath();pts.forEach(([x,y],i)=>{if(i)c.lineTo(x,y);else c.moveTo(x,y)});c.closePath();c.fillStyle=color;c.fill();
+   if(stroke){c.strokeStyle=stroke;c.lineWidth=.6;c.stroke()}
+ };
+ const side=-depth/2,back=depth/2,floor=baseZ-24;
+ const A=q(-500,side,floor),B=q(500,side,floor),C=q(500,back,floor);
+ path([A,B,q(500,side,baseZ),q(-500,side,baseZ)],'#58728c');
+ path([B,C,q(500,back,baseZ),q(500,side,baseZ)],'#415e77');
+ path([q(500,side,baseZ),q(500,back,baseZ),q(500,back,values.at(-1)),q(500,side,values.at(-1))],isFilm?'#106564':'#436581');
+ for(let i=1;i<F.n;i++){
+   const [x,X,z,Z]=[F.xs[i-1],F.xs[i],values[i-1],values[i]];
+   const slope=(Z-z)/(X-x),shade=(1+.62*slope)/Math.hypot(1,slope);
+   const light=40+26*shade;
+   const color=metal?'hsl(216 14% '+(light+13)+'%)':isFilm?'hsl(173 48% '+light+'%)':'hsl(204 46% '+light+'%)';
+   const pts=[q(x,side,z+th),q(X,side,Z+th),q(X,back,Z+th),q(x,back,z+th)];
+   const normalFront=sb-sa*cb*slope>0;
+   if(normalFront)path(pts,color,color);
+   path([q(x,side,baseZ),q(X,side,baseZ),q(X,side,Z),q(x,side,z)],isFilm?'#19817b':'#507ba0',isFilm?'#19817b':'#507ba0');
+   if(metal)path([q(x,side,z),q(X,side,Z),q(X,side,Z+th),q(x,side,z+th)],'#8998ac','#8998ac');
+ }
+ if(metal&&th>0){
+   const z=values.at(-1);
+   path([q(500,side,z),q(500,back,z),q(500,back,z+th),q(500,side,z+th)],'#75879f');
+ }
+ text('x  1000 nm     y  360 nm',14,15);text('拖动旋转',w-13,15,'right');
+ line(12,h-16,12+100*u,h-16,ink,2);text('100 nm',18+100*u,h-16);
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY;
+ cv.onpointermove=ev=>{if(ev.buttons)change(Math.max(3,Math.min(70,yaw+(ev.clientX-x)*.24)),Math.max(10,Math.min(78,tilt+(ev.clientY-y)*.28)))}
+ }
+}
+return {lineplot,heat,footprint,surface,teal,blue,orange};
+})();
+
+</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),H=Holo,C=PlotLab,D=H.defaults;
+const fixed=(x,n=2)=>Number.isFinite(x)?x.toFixed(n):'—',pct=x=>x==null?'—':fixed(x*100,2)+'%',vec=v=>v.map(x=>fixed(x,4)).join(' , ');
+const names=['氦镉激光器','半波片与快门','空间滤波器','扩束准直透镜','双孔光阑','调节镜组与洛埃镜','棱镜与浸没层','曝光与显影'];
+const desc=['线偏振 · 相干长度 > 30 cm','λ/2 波片 · 快门响应 10 ms','LMU-20X-UVB · 焦面针孔','LA4246-UV · 高斯束准直','式 (3-38) · 平行四边形通孔','式 (3-35) · 两路对称干涉','六面体棱镜 · 丙三醇 · 石英','AZ MiR 701 正胶 · ZX-238'];
+let p={...D},stage=6,view='field',field='I',layer='film',probe={i:200,j:65},yaw=24,tilt=34,S,F,valid=false,raf,toastTimer;
+const specs={
+ lambda:['波长 λ',300,390,1,'nm'],power:['激光功率',0,100,.5,'mW'],waist:['源面光束半径',.1,5,.1,'mm'],
+ hwp:['半波片快轴角',0,90,.1,'°'],time:['曝光时间',0,180,1,'s'],ref:['基准辐照度',0,600,1,'μW/cm²'],
+ pin:['针孔直径',.5,30,.5,'μm'],spot:['基准焦斑半径',.5,8,.1,'μm'],
+ focus:['准直焦距',100,900,5,'mm'],diam:['有效口径',1,100,1,'mm'],offset:['横向偏心',-25,25,.5,'mm'],
+ size:['通孔缩放',.3,1.5,.01,'×'],gap:['两孔中心距',15,65,.5,'mm'],stray:['散射背景占比',0,40,1,'%'],
+ theta1:['调节镜 θ₁',0,45,.005,'°'],theta2:['调节镜 θ₂',0,45,.005,'°'],
+ balance:['反射臂相对功率',0,1.5,.01,'×'],phase:['两臂相位差',-180,180,1,'°'],coherence:['互相干度',0,1,.01,''],
+ phi:['底面倾角 φ',0,50,.01,'°'],alpha:['胶内旋转角 α',0,55,.01,'°'],period:['目标周期 Λ',115,400,.1,'nm'],
+ nx:['左面法向量 Nx',-.85,-.25,.0001,''],ny:['左面法向量 Ny',.15,.78,.0001,''],
+ npri:['棱镜折射率',1.3,1.8,.001,''],nliq:['浸没液折射率',1,1.7,.001,''],npr:['胶折射率 · 假设',1.5,2.1,.001,''],nsub:['基底折射率',1.3,2,.001,''],
+ height:['初始胶厚',50,500,2,'nm'],absorb:['吸收系数',0,5,.01,'μm⁻¹'],dev:['显影时间',0,15,.1,'s'],threshold:['半速剂量 D₅₀',1,60,.1,'mJ/cm²'],gamma:['溶解曲线指数',1,15,.1,''],rmax:['饱和溶解速率',1,100,.5,'nm/s'],
+ etch:['RIE 时间',0,120,1,'s'],rate:['石英刻蚀速率',.1,8,.01,'nm/s'],select:['石英 / 胶选择比',.1,3,.1,''],al:['铝层厚度',0,100,1,'nm']};
+const switches={plate:'插入半波片',shutter:'允许快门曝光',filter:'启用针孔',stop:'插入双孔光阑',lloyd:'启用洛埃镜反射臂',reflect:'计入基底一次反射'};
+function note(s){return `<div class="note">${s}</div>`}
+function seg(key,arr,sel){
+ return `<div class="seg">${arr.map(([id,label])=>`<button data-${key}="${id}" aria-pressed="${id===sel}">${label}</button>`).join('')}</div>`
+}
+function knobs(...keys){
+ return keys.map(k=>{
+  if(k in switches)return `<label class="toggle">${switches[k]} <input id="b-${k}" data-key="${k}" type="checkbox" ${p[k]?'checked':''}></label>`;
+  const [name,min,max,step,unit]=specs[k],arg=`data-key="${k}" min="${min}" max="${max}" step="${step}" value="${p[k]}" aria-label="${name}"`;
+  return `<div class="knob"><div class="control"><label for="r-${k}">${name}</label><span class="num"><input type="number" id="n-${k}" ${arg}>${unit}</span></div><input type="range" id="r-${k}" ${arg}></div>`
+ }).join('')
+}
+function group(title,inner){return `<details><summary>${title}</summary>${inner}</details>`}
+function toast(s){$('toast').hidden=false;$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+function sidebar(){
+ $('sideTitle').innerHTML=`<div class="row"><span class="badge">0${stage+1}</span><h2>${names[stage]}</h2><span class="grow"></span><button class="link" id="again">复位</button></div><p class="caption">${desc[stage]}</p>`;
+ let h='',K=knobs,local='';
+ switch(stage){
+ case 0: h=K('lambda','power','waist')+note('输入为竖直线偏振。物镜焦斑随输入束腰增大而缩小。改变波长时不自动拟合色散。');break;
+ case 1: h=K('plate')+(p.plate?K('hwp'):'')+K('shutter','time')+note('快轴角相对初始偏振方向计。45° 转为水平 s 偏振。关快门时保留开闸光场预览，剂量为零。');break;
+ case 2: h=K('filter')+(p.filter?K('pin'):'')+K('spot')+note('基准焦斑对应 325 nm、1.2 mm 入射半径。按高斯包络积分估算针孔透过率，忽略高频噪声。');break;
+ case 3: h=K('focus','diam','offset')+note('以焦面高斯腰斑估计准直包络。口径截断与偏心会改变后续两孔的通光量。');break;
+ case 4: h=K('stop')+(p.stop?K('size','gap'):K('stray'))+note(p.stop?'上孔通向洛埃镜，下孔直入棱镜。孔心距是可调假设。孔形采用式 (3-38) 四顶点。':'移除光阑后保留两路基准接收区，另加非相干背景。散射比例为示意值。');break;
+ case 5: h=K('theta1','theta2','lloyd')+(p.lloyd?K('balance','phase','coherence'):'')+note('θᵢₙ = 90° − 2(θ₁ − θ₂)。两镜初值是满足该关系的一组示例解。'+(p.mode==='ideal'?'胶内目标模式下镜角不决定周期。':'默认对准中心，未建模镜距和走离。'));break;
+ case 6:
+ h=seg('mode',[['trace','正向追迹'],['ideal','胶内目标']],p.mode);
+ if(p.mode==='trace')h+=K('phi')+`<div class="cap"><span class="small">空气角由镜组决定</span><button class="link" id="mirrors">调节镜组 →</button></div><div class="cap"><button class="link" id="aim">固定 θ₂，反算 180 nm 对应的 θ₁</button></div>`;
+ else h+=K('period','alpha')+`<div class="cap"><button class="link" id="zero">共面 0°</button><button class="link" id="paper">论文 34.68°</button><button class="link" id="opt">扫描最优角</button></div>`;
+ h+=K('reflect','npr','nsub');
+ if(p.mode==='trace')h+=group('棱镜主面与浸没层',K('nx','ny','npri','nliq'));
+ h+=note(p.mode==='trace'?'空气 → 棱镜 → 浸没液 → 光刻胶。周期与 α 由折射追迹计算。切到「胶内目标」可复现图 3.9。':'固定周期与胶内角，沿用上游两臂功率，绕过棱镜几何约束。用于隔离偏振调制效应。');
+ break;
+ case 7:h=K('time','ref','height','dev')+group('正胶响应 · 未标定',K('threshold','gamma','rmax','absorb'))+group('图案转移 · 几何近似',K('etch','rate','select','al'))+note('以论文 §4.1 的 220 μW/cm² 作为默认配置下双臂合计参考值。局部光强随干涉位置变化。');break;
+ }
+ if(stage<=5) local=`<h3>${['源面光斑','偏振后光斑','焦面强度','准直光斑','光阑出射','两臂通光'][stage]} <span class="small">· 相对值</span></h3><canvas id="local"></canvas>`;
+ $('portview').innerHTML=local;$('controls').innerHTML=h;
+ $('again').onclick=()=>{
+   const groups=[['lambda','power','waist'],['plate','shutter','hwp','time'],['filter','pin','spot'],['focus','diam','offset'],['stop','gap','size','stray'],['theta1','theta2','balance','phase','coherence','lloyd'],['mode','phi','nx','ny','npri','nliq','npr','nsub','reflect','alpha','period'],['height','time','dev','ref','threshold','gamma','rmax','absorb','etch','rate','select','al']];
+   for(const k of groups[stage])p[k]=D[k];custom(true)
+ };
+ if($('mirrors'))$('mirrors').onclick=()=>selectStage(5);
+ if($('aim'))$('aim').onclick=()=>{
+   try{p.theta1=+H.aim(p,180).toFixed(6);custom(true);toast('已反算 θ₁ = '+fixed(p.theta1,4)+'°，仅约束条纹周期')}catch(e){toast(e.message)}
+ };
+ if($('paper')){
+  $('paper').onclick=()=>{p.alpha=34.68;custom(true)};
+  $('zero').onclick=()=>{p.alpha=0;custom(true)};
+  $('opt').onclick=()=>{try{const q=H.scan(p,p.period);if(q.base<1e-10)throw Error('折射率匹配，无需优化。');p.alpha=+q.opt.toFixed(2);custom(true);toast('按理想 s 偏振扫描，已设置 α = '+p.alpha+'°')}catch(e){toast(e.message)}};
+ }
+}
+function custom(side=false){$('examples').value='custom';if(side)sidebar();calc()}
+function selectStage(i){
+ stage=i;
+ if(i===7)view='surface';else if(['surface','report'].includes(view))view='field';
+ sidebar();calc()
+}
+$('controls').oninput=e=>{
+ const t=e.target,k=t.dataset.key;
+ if(!k||t.type!=='range')return;
+ p[k]=+t.value;$('n-'+k).value=t.value;$('examples').value='custom';
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(calc)
+};
+$('controls').onchange=e=>{
+ const t=e.target,k=t.dataset.key;if(!k)return;
+ if(t.type==='checkbox'){p[k]=t.checked;custom(!['reflect','shutter'].includes(k));return}
+ if(t.type==='number'){
+ const [,lo,hi,step]=specs[k],v=t.valueAsNumber;
+ if(!Number.isFinite(v)||v<lo||v>hi){t.value=p[k];toast('有效范围 '+lo+' – '+hi);return}
+ p[k]=+v.toFixed(6);$('r-'+k).value=p[k];custom()
+ }
+};
+$('controls').onclick=e=>{
+ const q=e.target.dataset.mode;if(!q||p.mode===q)return;
+ p.mode=q;custom(true)
+};
+function setup(key){
+ p={...D};view='field';stage=6;field='I';probe={i:200,j:65};layer='film';yaw=24;tilt=34;
+ if(key==='ideal'||key==='zero'){p.mode='ideal';p.alpha=key==='zero'?0:34.68;view='compare'}
+ if(key==='blind'){p.stop=false;stage=4}
+ if(key==='swap'){p.phi=30.75;p.theta1=36.295;view='path'}
+ if(key==='noecho'){p.reflect=false}
+ $('examples').value=key;sidebar();calc()
+}
+$('examples').onchange=e=>setup(e.target.value);
+$('reset').onclick=()=>setup('trace');
+$('help').onclick=()=>{view='report';render()};
+$('views').onclick=e=>{if(e.target.dataset.view){view=e.target.dataset.view;render()}};
+function kpi(a,b,c,d){return `<div><p>${a}</p><b>${b}</b><small>${c}</small><p>${d}</p></div>`}
+function calc(){
+ cancelAnimationFrame(raf);
+ window.opticRail($('optics'),p,stage,selectStage);
+ try{
+   S=H.solve(p);F=H.process(S);valid=true;
+ }catch(e){
+   valid=false;$('notice').hidden=false;$('notice').textContent=e.message;
+   $('figures').innerHTML='';$('view').innerHTML=note('此配置超出模型范围。调整当前参数或点击“恢复默认”。');$('sideInfo').innerHTML='';
+   if($('local'))$('local').getContext('2d').clearRect(0,0,$('local').width,$('local').height);return
+ }
+ const t=S.t,trace=p.mode==='trace',noBeam=S.I0<1e-9;
+ const messages=[];
+ if(!p.shutter||!t.open)messages.push('零曝光，当前光强为开闸预览。');
+ if(noBeam||S.vis<1e-6)messages.push('没有可见的双臂条纹，周期仅为波矢推算值。');
+ if($('examples').value==='swap')messages.push('诊断试算将 φ 与 θᵢₙ 互换，未确认是论文勘误。');
+ if(p.mode==='ideal'&&(p.period< p.lambda/(2*Math.min(p.npri,p.nliq))||Math.hypot(...S.arms[0].K.slice(0,2))*p.npr>Math.min(p.npri,p.nliq)))messages.push('该胶内目标不满足当前浸没层传播条件，不能直接映射到实物。');
+ $('notice').hidden=!messages.length;$('notice').textContent=messages.join(' ');
+ $('figures').innerHTML=kpi('光栅周期 Λ',fixed(S.period),'nm',trace?'正向计算 · 设计 180 nm':'指定胶内周期')+kpi('胶内旋转角 α',fixed(S.alpha),'°','空气入射角 '+fixed(t.theta)+'°'+(trace?'':' · 旁路'))+kpi('驻波振幅比',S.ratio==null?'—':fixed(S.ratio*100),S.ratio==null?'':'%','相对同周期共面 s 偏振')+kpi('双臂参考剂量',fixed(S.dose),'mJ/cm²','平均入射 '+fixed(S.I0,1)+' μW/cm²');
+ $('sideInfo').innerHTML=[
+ `源功率 ${p.power} mW · 波长 ${p.lambda} nm`,`偏振偏角 β = ${fixed(t.beta/Math.PI*180)}°<br>s 偏振功率占比 ${pct(t.s*t.s)} · 曝光 ${t.open} s`,
+ `当前焦斑半径 ${fixed(t.focal,3)} μm<br>针孔透过率 ${pct(t.pinT)} · 理想基模`,`准直 1/e² 半径 ${fixed(t.w)} mm<br>居中时口径内功率占比 ${pct(t.through)}`,
+ `上孔 ${fixed(t.up,3)} mW · 下孔 ${fixed(t.down,3)} mW<br>光斑为入射面截取，未含边缘衍射。`,
+ `空气角 ${fixed(t.theta,3)}° · 两臂可见度 ${pct(S.vis)}<br>相位差和相对功率均以直射臂为参考。`,
+ `光刻胶内入射角 ${fixed(Math.acos(-S.arms[0].K[2])*180/Math.PI)}°<br>驻波纵向周期 ${fixed(S.zPeriod)} nm<br>rₛ = ${fixed(S.arms[0].rs,4)} · rₚ = ${fixed(S.arms[0].rp,4)}`,
+ `局部峰值剂量 ${fixed(F.peak*t.open/1000)} mJ/cm²<br>显影槽深 ${fixed(F.depth,1)} nm · 模型估计`][stage];
+ if($('local'))C.footprint('local',S,stage);render()
+}
+
+const canvas=(id,cls='lineplot')=>`<canvas id="${id}" class="${cls}"></canvas>`;
+const cap=(a,b='')=>`<div class="cap"><h3>${a}</h3>${b}</div>`;
+const small=a=>`<span class="small">${a}</span>`;
+const legend=(a,c)=>`<span class="legend" style="--legend:${c}">${a}</span>`;
+function plotField(){
+ const top=field==='top',phase=field==='phase',dose=field==='dose',unit=phase?'rad':dose?'mJ/cm²':'μW/cm²';
+ const mul=dose?S.t.open/1000:1,hi=phase?Math.PI:Math.max(1,Math.ceil(Math.max(F.peak*mul,dose?40:550)/10)*10),lo=phase?-Math.PI:0;
+ const {xs,zs,n,m}=F;
+ const val=(i,j)=>phase?S.phase(xs[i],zs[j]):F.I[j*n+i]*mul;
+ $('view').innerHTML=cap((top?'胶顶 x–y 光强 ':'光刻胶 x–z 截面 ')+small(' / '+unit),seg('field',[['I','光强'],['top','俯视'],['dose','剂量'],['phase','Eᵧ 相位']],field))+canvas('mainMap','fullmap')+
+ `<div class="readout"><div class="read" id="cursor"></div>${small(top?'胶顶俯视 · 两臂同 kᵧ，沿栅线均匀':'点击或拖动十字线 · z = 0 为石英界面')}</div>`+
+ `<div class="grid"><div>${cap('横向条纹',small('x / nm'))}${canvas('alongX')}</div><div>${cap('深度方向',small('z / nm'))}${canvas('alongZ')}</div></div>`+
+ note((phase?'相位显示全相干分量 Eᵧ 的主值，忽略非相干背景，零振幅处留空。':dose?'按局部光强 × 有效时间换算，颜色上限可随峰值增大。':'光强以 220 μW/cm² 参考配置换算，允许峰值超过两臂平均值。')+' '+(p.mode==='trace'?'折射率与角度按当前输入正向计算。':'胶内目标模式旁路棱镜几何。'));
+ function draw(){
+  const i=probe.i,j=top?m-1:probe.j;
+  C.heat('mainMap',top?{...F,zs:[0,360]}:F,top?(idx)=>val(idx,m-1):val,lo,hi,{phase,yname:top?'y / nm':'z / nm',probe:top?{i,j:65}:probe,pick:(u,v)=>{probe={i:u,j:top?probe.j:v};draw()}});
+  const vx=xs.map((x,k)=>val(k,j)),vz=zs.map((z,k)=>val(i,k));
+  $('cursor').textContent='x = '+fixed(xs[i],1)+' nm　z = '+fixed(zs[j],1)+' nm　读数 '+fixed(val(i,j),phase?3:2)+' '+unit;
+  C.lineplot('alongX',[[xs,vx,C.teal]],-500,500,lo,hi,'x / nm',xs[i],[xs[i],val(i,j)]);
+  let max=phase?hi:Math.max(1,...vz)*1.1;
+  C.lineplot('alongZ',[[zs,vz,C.blue]],0,p.height,lo,max,'z / nm',zs[j],[zs[j],val(i,j)]);
+ }
+ draw();
+}
+function compare(){
+ const t={...p,mode:'ideal',period:S.period,hwp:45,plate:true,alpha:0,reflect:true};
+ const std=H.solve(t),base=H.process(std),mx=Math.max(F.peak,base.peak,1);
+ const {curve,opt,min,base:m0}=S.sweep;
+ const last=curve.at(-1)[0],list=curve.filter(q=>q[0]<=Math.max(45,opt+6,S.alpha+1));
+ const hi=Math.max(m0*1.5,1e-4,Math.min(.3,Math.max(...list.map(q=>q[1]))));
+ const stat=m0>1e-10?`${fixed(opt)}° · 剩余 ${pct(min/m0)}`:'折射率匹配';
+ $('view').innerHTML=`<div class="cap"><h3>同周期驻波对照 · ${fixed(S.period)} nm</h3><button class="link" id="replicate">加载图 3.9 条件 →</button></div>`+
+ `<div class="grid"><div>${cap('共面 s 偏振',small('α = 0°'))}${canvas('base','smallmap')}</div><div>${cap('当前光路',small('α = '+fixed(S.alpha)+'°'))}${canvas('current','smallmap')}</div></div>`+
+ `<div class="readout">${small('共用色标 · 单位 μW/cm² · z / nm')}${small('左图保持当前上游设置，使用参考透射率')}</div>`+
+ `<div class="grid"><div>${cap('理想振幅 M(α)',small('最小点 '+fixed(opt)+'°'))}${canvas('sweep')}</div><div>${cap('中心 z 向光强',legend('共面',C.blue)+legend('当前',C.teal))}${canvas('depth')}</div></div>`+
+ note(`<strong>理想 s 偏振扫描</strong>　${stat}。横轴为胶内旋转角，计算保留一次反射，扫描到 55° 或全反射边界。曲线仅显示最优点附近的可用区间。论文 180 nm 条件报告 34.68°，M 剩余 60.84%，即下降 39.16%。`);
+ $('replicate').onclick=()=>setup('ideal');
+ for(const [id,data] of [['base',base],['current',F]])C.heat(id,data,(i,j)=>data.I[j*data.n+i],0,mx);
+ C.lineplot('sweep',[[list.map(q=>q[0]),list.map(q=>q[1]),C.blue]],0,Math.max(1,Math.min(last,Math.ceil(list.at(-1)[0]))),0,hi,'α / °',S.alpha,[opt,min]);
+ C.lineplot('depth',[[F.zs,F.zs.map(z=>std.intensity(0,z)),C.blue,true],[F.zs,F.zs.map(z=>S.intensity(0,z)),C.teal]],0,p.height,0,mx*1.05,'z / nm');
+}
+function surface(){
+ const film=layer==='film',met=layer==='metal',vals=film?F.left:F.quartz,th=met?p.al:0;
+ $('view').innerHTML=cap('三维形貌 '+small('原理性仿真'),seg('layer',[['film','显影后'],['quartz','石英刻蚀'],['metal','铝层沉积']],layer))+
+ canvas('surface3','surface3')+
+ `<div class="readout"><span class="read">槽深 ${fixed(film?F.depth:F.quartzDepth,1)} nm　${met?'铝层 '+p.al+' nm':film?'初始胶厚 '+p.height+' nm':'选择比 '+p.select}</span><button id="editProcess" class="link">调整工艺参数 →</button></div>`+
+ cap(film?'剩余胶厚 / nm':'相对原石英表面的高度 / nm',met?legend('石英',C.blue)+legend('铝层顶面',C.teal):'')+canvas('surfaceLine')+
+ note('由 x–z 截面沿栅线方向等截面拉伸。正胶从表面逐层溶解，RIE 按胶耗尽后的剩余时间垂直转移，铝层按垂直沉积近似。未标定胶参数、残液、侧蚀与阴影效应，不能用作实测槽深。');
+ const draw=()=>C.surface('surface3',S,F,layer,yaw,tilt,(a,b)=>{yaw=a;tilt=b;draw()});draw();
+ $('editProcess').onclick=()=>selectStage(7);
+ const curves=[[F.xs,vals,met?C.blue:C.teal]];
+ if(met)curves.push([F.xs,vals.map(x=>x+th),C.teal]);
+ C.lineplot('surfaceLine',curves,-500,500,film?0:Math.min(-10,...vals)*1.05,film?p.height:Math.max(10,th*1.1),'x / nm')
+}
+function table(cols,rows){return `<div class="scroll"><table><thead><tr>${cols.map(v=>'<th>'+v+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`}
+function path(){
+ const a=S.arms[0],t=S.t,is=p.mode==='trace';
+ const list=is?a.layers.map((v,i)=>[["空气","棱镜","丙三醇","光刻胶"][i],i?fixed(v.i)+'° → '+fixed(v.t)+'°':'入棱镜前',vec(v.k),vec(H.unit(v.E)),i?pct(v.T):'—']):[['光刻胶','指定目标',vec(a.K),vec(a.pol),'—']];
+ list.push(['基底反射','返回胶内',vec(a.kr),H.dot(a.r,a.r)>1e-16?vec(H.unit(a.r)):'无反射',pct(H.dot(a.r,a.r))]);
+ $('view').innerHTML=`<div class="sheet">${cap('光路各级输出',small('分波前 · 上孔经洛埃镜反射'))}`+
+ table(['环节','当前输出','参数来源 / 计算方法'],[
+ ['光源与波片',fixed(p.power)+' mW　s 占比 '+pct(t.s**2),'输入竖直偏振，经理想半波片旋转'],
+ ['空间滤波',fixed(t.pinT*p.power,3)+' mW','焦面高斯强度对圆孔积分'],
+ ['扩束准直','半径 '+fixed(t.w)+' mm','λf / (πw₀)，口径截断后分孔积分'],
+ ['上孔 / 下孔',fixed(t.up,3)+' / '+fixed(t.down,3)+' mW',p.stop?'按式 (3-38) 的四边形积分':'只计基准接收窗口'],
+ ['反射臂 / 直射臂',fixed(t.ports[0],3)+' / '+fixed(t.ports[1],3)+' mW','洛埃镜相对功率与偏差由用户给定'],
+ ['胶内双臂参考',fixed(S.I0)+' μW/cm²','标量参考定标 · 可见度 '+pct(S.vis)],
+ ['光强峰值 → 剂量',fixed(F.peak)+' μW/cm² → '+fixed(F.peak*t.open/1000)+' mJ/cm²','局部峰值 · 背景 '+fixed(S.bg)+' μW/cm²']
+ ])+`<h3>上孔光臂 · 单位波矢与电场方向</h3>`+
+ table(['位置','入射 → 折射','K (x, y, z)','E 方向 (x, y, z)','T 或 R'],list)+
+ note(is?`空气与棱镜用台面坐标，后两层转入基底坐标。T 为本界面的法向能流透过率。式 (3-33) 平行性残差 K · N右 = ${fixed(a.mismatch,6)}，理想值为 0。`:'胶内目标模式使用指定周期和偏振，跳过前三个折射界面，上游功率按默认透射率折算。')+
+ `<div class="cap"><h3>几何一致性检查</h3><button class="link" id="trySwap">用交换角度的配置试算 →</button></div><p>标称 θᵢₙ = 30.75°、φ = 28.16°。按式 (3-27)–(3-35) 及 n棱镜 = 1.48 正推时，周期约 173.80 nm。交换两角试算得到约 180.16 nm，只作诊断，未认定论文有误。</p></div>`;
+ $('trySwap').onclick=()=>setup('swap')
+}
+function report(){
+ const q=H.scan({...D,npr:p.npr,nsub:p.nsub},180);
+ $('view').innerHTML=`<div class="sheet"><div class="cap"><h3>论文、模型与实测</h3><button class="link" id="replicate">加载 180 nm 对照 →</button></div>`+
+ table(['对照项目','论文记录','当前计算'],[
+ ['光路 · 图 3.14–3.15','325 nm / 50 mW / θᵢₙ 30.75°',p.lambda+' nm / '+p.power+' mW / '+fixed(S.t.theta)+'°'],
+ ['设计周期 · §3.4','180 nm',fixed(S.period)+' nm · '+(p.mode==='ideal'?'目标输入':'几何追迹')],
+ ['固定 325 nm、180 nm 的理想最优角','34.68°',q.base>1e-10?fixed(q.opt,3)+'°':'无反射'],
+ ['同条件最小 M / M₀ · 图 3.8','60.84%',q.base>1e-10?pct(q.min/q.base):'无定义'],
+ ['曝光 · §4.1','220 μW/cm² × 70 s',fixed(S.dose)+' mJ/cm² · 双臂参考'],
+ ['显影胶 · 图 4.1 实测','周期 176.8 nm · 槽深 163.0 nm','模型槽深 '+fixed(F.depth,1)+' nm'],
+ ['石英 · 图 4.5 实测','周期 173.6 nm · 槽深 167.9 nm','模型槽深 '+fixed(F.quartzDepth,1)+' nm'],
+ ['铝厚 · 图 4.6','设定 40 nm · 实测约 43 nm','当前设定 '+p.al+' nm']
+ ])+
+ `<p>两行最优值用当前胶与基底折射率、理想 s 偏振和一次反射独立扫描。光刻胶 n = ${p.npr} 为可改假设。加工后各阶段的周期按光场继承，未拟合工艺收缩。</p>
+ <h3>哪些参数需要实测</h3>
+ <ul><li>物镜焦斑、光源束腰、双孔间距、镜组两角的具体分配和反射损耗没有完整给出。上游采用高斯包络和接收窗口积分，忽略镜间衍射、像差和真实角隅散射。</li>
+ <li>第 3 章在洛埃镜处、第 4 章在曝光面描述 220 μW/cm²。本演示按第 4 章将其解释为标称两臂合计值。它只在参考配置下校准一次，未对每张图重新归一化。</li>
+ <li>式 (3-15) 计算两个入射波和两个基底一次反射波的矢量叠加，忽略多次反射。假设正胶与石英折射率为实数，吸收只作强度衰减。波长改变不自动更新材料色散。</li>
+ <li>260 nm 为曝光前胶厚，163 nm 为显影后槽深。显影速率、刻蚀速率均需标定。本演示未模拟 632 nm 器件性能测试。</li></ul>
+ <p>依据　吕浩，清华大学硕士论文，第 2.5、3.1、3.4–3.6、4.1–4.5 节。所有论文读数均单独列示。</p></div>`;
+ $('replicate').onclick=()=>setup('ideal')
+}
+function render(){
+ document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.view===view));
+ if(!valid)return;
+ ({field:plotField,compare,surface,path,report})[view]()
+}
+$('view').addEventListener('click',e=>{
+ if(e.target.dataset.field){field=e.target.dataset.field;render()}
+ if(e.target.dataset.layer){layer=e.target.dataset.layer;render()}
+});
+
+function save(name,blob){
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function dump(key){
+ if(key==='json'){
+ const metrics=valid?{period_nm:S.period,alpha_deg:S.alpha,air_deg:S.t.theta,M_ratio:S.ratio,mean_input_uW_cm2:S.I0,dose_mJ_cm2:S.dose,peak_uW_cm2:F.peak,model_resist_depth_nm:F.depth,model_silica_depth_nm:F.quartzDepth}:null;
+ save('holography.json',new Blob([JSON.stringify({version:1,parameters:p,metrics},null,2)],{type:'application/json'}))
+ }else if(key==='png'){
+ const nodes=[...$('view').querySelectorAll('canvas')];
+ const out=document.createElement('canvas');out.width=Math.max(740,...nodes.map(c=>c.width))+30;out.height=nodes.reduce((h,c)=>h+c.height+46,96);
+ const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);ctx.font='16px sans-serif';ctx.fillStyle='#143850';
+ ctx.fillText('全息光刻    λ '+p.lambda+' nm    Λ '+fixed(S.period)+' nm    α '+fixed(S.alpha)+'°    '+fixed(S.t.open,1)+' s',16,27);
+ ctx.fillText('x、y、z 单位 nm    '+(view==='surface'?'形貌模型 · 未标定':view==='field'?({I:'光强 μW/cm²',top:'胶顶光强 μW/cm²',dose:'剂量 mJ/cm²',phase:'Ey 相位 rad'})[field]:'光强 μW/cm² · 理想 M 扫描'),16,52);
+ const labels={mainMap:field==='top'?'胶顶 x–y 场':'胶内 x–z 场',alongX:'横向 x 截面',alongZ:'垂直 z 截面',base:'共面基准',current:'当前光路',sweep:'M(α)',depth:'中心纵向强度 · 虚线为共面',surface3:({film:'显影后',quartz:'刻蚀后',metal:'铝层沉积'})[layer],surfaceLine:'高度截面 / nm'};
+ let y=80;for(const node of nodes){ctx.fillText(labels[node.id]||'',16,y);ctx.drawImage(node,15,y+12);y+=node.height+46}
+ out.toBlob(b=>save('holography-'+view+'.png',b))
+ }else{
+ const lines=[];
+ if(key==='profile'){
+ lines.push('x_nm,resist_nm,quartz_z_nm,al_top_z_nm');
+ F.xs.forEach((x,i)=>lines.push([x,F.left[i],F.quartz[i],F.quartz[i]+p.al].join(',')))
+ }else if(key==='sweep'){
+ lines.push('alpha_deg,M,M_over_M0');for(const [x,y] of S.sweep.curve)lines.push([x,y,S.sweep.base>1e-10?y/S.sweep.base:''].join(','))
+ }else{
+ lines.push('x_nm,z_nm,I_uW_cm2,D_mJ_cm2,Ey_phase_rad_coherent');
+ for(let j=0;j<F.m;j++)for(let i=0;i<F.n;i++){
+  const x=F.xs[i],z=F.zs[j],val=F.I[j*F.n+i],ph=S.phase(x,z);
+  lines.push([x,z,val,val*S.t.open/1000,Number.isFinite(ph)?ph:''].join(','))
+ }
+ }
+ save('holography-'+key+'.csv',new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ }
+ $('exportBox').close()
+}
+$('download').onclick=()=>{
+ const opts=[['json','参数与指标 · JSON，可重新导入']];
+ if(valid){
+  opts.push(['field','胶内光强、剂量与相位 · CSV'],['profile','显影与图案转移截面 · CSV'],['sweep','理想偏振角扫描 · CSV']);
+  if($('view').querySelector('canvas'))opts.push(['png','当前结果图 · PNG'])
+ }
+ $('files').innerHTML=opts.map(([k,t])=>`<button data-export="${k}">${t}</button>`).join('');
+ $('exportBox').showModal()
+};
+$('files').onclick=e=>{if(e.target.dataset.export)dump(e.target.dataset.export)};
+$('closeBox').onclick=()=>$('exportBox').close();
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ try{
+ const file=e.target.files[0];if(!file)return;
+ if(file.size>200000)throw Error('请选择此程序导出的参数 JSON。');
+ const data=JSON.parse(await file.text()),input=data.parameters,test={...D};
+ if(data.version!==1||!input)throw Error('文件格式不兼容。');
+ for(const k of Object.keys(D)){
+  const x=input[k],d=specs[k];
+  if(typeof x!==typeof D[k]||(d&&(!Number.isFinite(x)||x<d[1]||x>d[2]))||(k==='mode'&&!['ideal','trace'].includes(x)))throw Error('参数不合法 '+k);
+  test[k]=x
+ }
+ p=test;custom(true);toast('已载入光路参数')
+ }catch(err){toast(err.message)}finally{e.target.value=''}
+};
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(valid){if($('local'))C.footprint('local',S,stage);render()}},100)});
+setup('trace')
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,3 @@
+# Only for the optional Python interface. HoloLab.html runs offline without these.
+numpy>=1.24,<3
+streamlit>=1.30,<2
