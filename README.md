@@ -1,14 +1,14 @@
-# HoloLab · 光学面包板与全息光刻仿真
+# MODAX · 光学面包板与全息光刻仿真
 
-[下载 v3 离线实验台](https://github.com/HaoYuanxinn/HoloLab/releases/download/v3/HoloLab.html) · [使用说明](HoloLab_v3/README.md) · [开发进度与版本记录](开发进度.md) · [待办事项](https://github.com/HaoYuanxinn/HoloLab/issues)
+[下载 v3 离线实验台](https://github.com/HaoYuanxinn/MODAX/releases/download/v3/HoloLab.html) · [使用说明](HoloLab_v3/README.md) · [开发进度与版本记录](开发进度.md) · [待办事项](https://github.com/HaoYuanxinn/MODAX/issues) · [Fork 仓库](https://github.com/HaoYuanxinn/MODAX/fork)
 
-HoloLab 支持在虚拟面包板上摆放光学元件，按位置、角度和有效口径追踪光束。在全息光刻示例中，可以继续计算两臂干涉、曝光剂量、显影与刻蚀后的局部形貌。
+MODAX 支持在虚拟面包板上摆放光学元件，按位置、角度和有效口径追踪光束。在全息光刻示例中，可以继续计算两臂干涉、曝光剂量、显影与刻蚀后的局部形貌。
 
 **当前阶段为离线仿真原型。** 示例坐标和材料参数尚待实物标定。现有测试验证了数值计算与软件行为，实验室设备上的预测精度仍需独立实验评估。
 
 ## 快速上手
 
-下载上方的单个 HTML 文件，用浏览器打开即可离线运行。已克隆仓库时，直接双击 `HoloLab_v3/HoloLab.html`。
+下载上方的单个 HTML 文件，用浏览器打开即可离线运行。v3 发布时项目名为 HoloLab，保留了原有文件名。已克隆仓库时，直接双击 `HoloLab_v3/HoloLab.html`。
 
 1. 在默认光路中选中调节镜 M1，将方位角从 35° 改为 35.1°，按回车。
 2. 打开“仿真分析 → 逐段追迹”，检查两臂相对样品中心的偏移。示例模型的参考剂量从约 15.40 降至 7.87 mJ/cm²，显影槽深从约 174.2 降至 83.3 nm。

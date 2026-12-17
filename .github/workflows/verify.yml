@@ -1,4 +1,4 @@
-name: HoloLab core checks
+name: MODAX core checks
 
 on:
   push:
