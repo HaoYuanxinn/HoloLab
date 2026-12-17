@@ -1,0 +1,34 @@
+# Only source, tests and project documentation belong in the repository.
+# Deliberately leave business files, instrument captures and user projects local.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/开发进度.md
+!/.github/
+!/HoloLab_v[0-9]*/
+HoloLab_v[0-9]*/*
+!HoloLab_v[0-9]*/*.js
+!HoloLab_v[0-9]*/*.css
+!HoloLab_v[0-9]*/*.py
+!HoloLab_v[0-9]*/index.html
+!HoloLab_v[0-9]*/HoloLab.html
+!HoloLab_v[0-9]*/README.md
+!HoloLab_v[0-9]*/requirements.txt
+
+# Explicit exclusions also apply to any future tracked folders.
+**/.env*
+**/*.key
+**/*.pem
+**/*.hololab.json
+**/*.csv
+**/*.docx
+**/*.xlsx
+**/*.zip
+**/node_modules/
+**/__pycache__/
+**/.venv/
+**/.vscode/
+**/*.py[cod]
+**/.DS_Store
+**/Thumbs.db
