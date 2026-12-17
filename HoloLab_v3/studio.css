@@ -1,0 +1,160 @@
+[hidden]{display:none!important}
+:root{--navy:#1c334b;--line:#dae3ea;--dim:#64778b;--accent:#007b71;--tint:#e6f5f2;--ink:#192e43;--bg:#f5f8fa}
+body{font:13px/1.5 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+#shell,#popup{color:var(--navy);--pad:16px}
+#shell button,#popup button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;line-height:1.5;padding:6px 11px;white-space:nowrap;border-radius:6px;transition:color .12s,background .12s}
+#shell button:not(:disabled):hover,#popup button:not(:disabled):hover{background:#edf6f5;color:#006b62;border-color:#afd7d0}
+#shell .primary,#popup .primary{background:#007c72;color:white;border-color:#007c72}
+#shell .primary:hover,#popup .primary:hover{background:#00685f!important;color:white!important}
+#shell .ico,#shell .bare,#popup .ico,#popup .bare{border:1px solid transparent;background:transparent;color:#41596e;padding:5px 7px}
+#shell .ico,#popup .ico{padding:5px}
+#shell .ico.active,#shell .bare.active{background:var(--tint);color:#007368}
+#shell .danger:hover,#popup .danger:hover{color:#a83922!important;background:#fff4ed!important}
+.icon{flex:none;vertical-align:middle}
+.flex,#mast,#fileActions,#workTabs,#mapTools,#viewTools,.ctitle,#benchBar,#infoLine,#insTabs,.boxTitle,.toolrow,.search,.propTitle,.badgeLine,.analysisBar,.summaryTitle{display:flex;align-items:center;gap:8px}
+#mast{height:61px;background:white;border-bottom:1px solid var(--line);padding:0 20px;gap:22px;position:relative;z-index:3}
+.logo{font-size:22px;letter-spacing:-.75px;display:flex;align-items:center;gap:9px;font-weight:700;color:#112c44}
+#workTabs{height:100%;gap:14px;margin-left:20px}
+#workTabs button,#insTabs button,.analysisBar button.tab{background:none;border:none;position:relative;height:100%;font-size:14px;border-radius:0;color:#607588}
+#workTabs button.active,#insTabs button.active,.analysisBar button.active{color:var(--accent);font-weight:600}
+#workTabs button.active:after,#insTabs button.active:after,.analysisBar .tab.active:after{content:"";position:absolute;bottom:0;height:3px;left:6px;right:6px;border-radius:3px 3px 0 0;background:var(--accent)}
+#fileActions{gap:9px}
+.sep{height:20px;width:1px;background:var(--line);margin:0 5px}
+#workspace{display:grid;grid-template-columns:clamp(192px,15.45vw,254px) minmax(0,1fr) clamp(266px,21vw,325px);background:white;height:calc(100dvh - 93px);min-height:615px}
+.catalog,.inspector,.centerPane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.catalog{border-right:1px solid var(--line)}
+.inspector{border-left:1px solid var(--line)}
+#catalogBody,#attributes,#analysisProps{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cad9e2 transparent;flex:1}
+.ctitle{justify-content:space-between;font-weight:650;font-size:16px;padding:0 14px 0 var(--pad);height:52px}
+#libTabs{margin:0 13px}
+.switcher{display:flex;background:#eef3f6;padding:3px;border-radius:7px;gap:2px}
+#shell .switcher button{border:0;border-radius:5px;background:none;color:#50657a;flex:1;padding:4px 9px;font-size:12px}
+#shell .switcher button.active{background:white;box-shadow:0 1px 4px #1736551f;font-weight:600;color:var(--accent)}
+.search{border:1px solid #dce5ec;border-radius:6px;margin:13px 13px 5px;padding:6px 8px;gap:6px;color:#7f93a7}
+.search input{border:none;outline:none;width:100%;min-width:0;font-size:12.5px}
+.search:focus-within{border-color:#178f85}
+#catalogBody{padding:0 9px 16px}
+#catalogBody h4,.mutecap{font-weight:500;font-size:12px;color:#61758b;margin:15px 7px 5px;display:flex;align-items:center;gap:6px}
+#catalogBody .lib{width:100%;background:transparent;border:1px solid transparent;padding:4px 7px;min-height:41px;justify-content:start;gap:11px;text-align:left;cursor:grab}
+.lib span,.ctitle span,.cut{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.lib .icon{margin-left:auto;opacity:0}
+.lib:hover .icon{opacity:1}
+.partIcon{width:36px;height:32px;flex:none}
+#catalogBody .lib small{display:block;font-size:11px;color:var(--dim)}
+#catalogBody .lib .material{width:30px;height:24px;background:linear-gradient(145deg,#b2f4ff,#74a9bb);border:1px solid #7399ae;border-radius:4px;box-shadow:inset 0 -5px #16456932,inset 0 3px #ffffff80}
+#catalogBody .lib .resist{background:linear-gradient(140deg,#fff0c3,#e0a744)}
+#catalogBody .lib .liquid{background:linear-gradient(140deg,#cefcef,#70b9ac)}
+#catalogBody .lib .substrate{background:linear-gradient(145deg,#edf2ff,#98a7c0)}
+#benchBar,.analysisBar{height:52px;flex:none;padding:0 var(--pad);border-bottom:1px solid var(--line);gap:4px}
+#benchBar .titleBtn{font-size:14px;font-weight:600;padding:4px;min-width:0;max-width:48%;color:#19374e}
+#benchBar .dim{font-size:11.5px;color:var(--dim);margin-left:6px}
+.stageArea{position:relative;flex:1;min-height:300px;background:#f2f6f9;overflow:hidden}
+#flat,#perspective{position:absolute;inset:0;cursor:grab;user-select:none;touch-action:none;overflow:hidden}
+#flat:active,#flat [data-item]:active{cursor:grabbing}
+#flat [data-item]{cursor:pointer}
+#flat .turn{cursor:crosshair}
+#flat svg{display:block}
+#mapTools,#viewTools{position:absolute;background:white;box-shadow:0 2px 6px #213d5710;border-radius:7px;border:1px solid var(--line);padding:3px;gap:1px}
+#mapTools{bottom:12px;right:14px}
+#viewTools{top:12px;right:14px}
+#shell #viewTools .bare{font-size:12px;padding:4px 9px}
+#shell #mapTools button{padding:3px 6px;font-size:12px}
+#readXY{position:absolute;bottom:17px;left:16px;font-size:11px;color:#637b90;pointer-events:none}
+.stageArea.space #mapTools{bottom:auto;top:12px;left:14px;right:auto}
+#overview{min-height:143px;border-top:1px solid var(--line);padding:10px 18px 14px}
+.summaryTitle{font-size:14px;font-weight:600;margin-bottom:8px;gap:10px}
+#overview .bare,.analysisBar .bare{color:var(--accent);font-size:12px;padding:2px 1px}
+#overview .badgeLine,.badgeLine{font-size:11.5px;font-weight:500;gap:6px;color:#007c72}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0ba18a;flex:none}
+.amber,.badgeLine.amber{color:#a15e15}
+.amber .dot{background:#d68a28}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.values>div{padding:0 15px;min-width:0;border-left:1px solid var(--line);color:#53697d;font-size:12px}
+.values>div:first-child{padding-left:0;border:0}
+.values>div:last-child{padding-right:0}
+.values b{display:block;font:600 clamp(20px,1.8vw,28px)/1.4 "Segoe UI",sans-serif;letter-spacing:-.6px;color:#19344e;white-space:nowrap}
+.values small{font-size:11px;letter-spacing:0;color:var(--dim);font-weight:400;margin-left:4px}
+.values .spark{display:block;height:30px;width:100%;margin-top:4px;border-radius:4px;overflow:hidden}
+.values .spark svg{width:100%;height:100%}
+#infoLine{height:32px;border-top:1px solid var(--line);padding:0 16px;background:#fafcfd;color:#587085;gap:14px;font-size:11.5px}
+#infoLine button{font-size:11.5px;padding:1px}
+#insTabs{height:52px;justify-content:space-between;padding:0 10px;border-bottom:1px solid var(--line);flex:none}
+#insTabs button{padding:0 7px;font-size:13px}
+#attributes,#analysisProps{padding-bottom:16px}
+.propBlock{padding:13px var(--pad);border-bottom:1px solid #e4ecf0}
+.propBlock h4,.propTitle{font-size:13px;font-weight:600;margin:0 0 10px}
+.propTitle .partIcon{width:42px;height:38px;background:#f0f5f8;border-radius:7px;padding:2px}
+#shell .name{border:1px solid transparent;width:100%;font-size:14px;font-weight:600;padding:0 2px;background:none;min-width:0}
+#shell .name:hover{border-color:var(--line)}
+.propBlock small,.minor{font-size:11.5px;color:var(--dim);font-weight:400}
+.propBlock small{display:block;margin-top:4px;line-height:1.65}
+.toolrow{justify-content:space-between;gap:3px}
+#shell .toolrow button{font-size:12px;padding:4px 6px}
+#shell .toolrow .ico{padding:4px}
+#shell .toolrow .bare{color:#137b73}
+#shell .propBlock h4.flex .bare{font-size:12px;padding:0 3px;color:#077c73}
+.fieldRow{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:34px;margin:5px 0;color:#445b70;font-size:12.5px}
+.formGrid{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}
+.formGrid .fieldRow{display:block;min-width:0;margin:0;font-size:12px}
+.inset,#popup input:not([type=checkbox]),#popup select,#popup textarea,#shell .wide,#shell select{border:1px solid #d9e3ea;border-radius:5px;background:#f8fafc;padding:6px 8px;font-size:12.5px}
+.inset{width:48%;display:flex;align-items:center;gap:3px;color:#708498;padding:4px 7px;min-height:31px}
+.inset:focus-within{background:white;border-color:#1e9287;box-shadow:0 0 0 2px #168e7e14}
+.formGrid .inset{width:100%;margin-top:4px;padding:4px 5px}
+#shell .inset input,#popup .inset input{width:100%;min-width:0;padding:0;border:none;background:transparent;font-size:13px;font-weight:500;outline:none;text-align:left}
+.inset em{font-size:11px;font-style:normal;white-space:nowrap}
+#shell .wide,#shell select,#popup textarea,#popup .wide{width:100%;min-width:0}
+#shell input[type=checkbox],#popup input[type=checkbox]{margin:1px;cursor:pointer}
+#shell .mute{color:#667d92}
+.boxed{background:#f4f8fb;border-radius:7px;font-size:12px;color:#415b70;padding:10px 11px;margin:7px 0}
+.propertyFacts{display:flex;justify-content:space-between;font-size:12px;margin:7px 0;color:#5a6f80}
+.propertyFacts strong{color:#253f54;font-weight:550}
+#popup{width:460px;max-width:94vw;max-height:90vh;padding:19px 22px;overflow:auto;border-radius:12px}
+#popup h2{font-size:17px}
+#popup .boxTitle{justify-content:space-between;margin-bottom:15px}
+#popup .fieldRow{margin:10px 0}
+#popup textarea{resize:vertical;min-height:90px;margin:6px 0}
+#popup .dialogButtons{margin-top:15px;display:flex;justify-content:flex-end;gap:9px}
+#popup .choice{display:flex;justify-content:flex-start;width:100%;margin-top:8px;padding:11px 13px;text-align:left}
+#popup .choice .icon{color:#137c73;margin-right:6px}
+#popup .errorMsg{font-size:12px;color:#ae4729;margin-top:10px}
+#popup p{margin:7px 0;font-size:13px;line-height:1.85}
+#statusTip{position:fixed;bottom:46px;left:50%;transform:translateX(-50%);z-index:200;background:#16384d;color:white;box-shadow:0 2px 9px #0002;font-size:13px;border-radius:7px;padding:10px 18px}
+.analysisBar{padding:0 20px;background:white;gap:8px}
+.anaGrid{display:grid;grid-template-columns:minmax(253px,21vw) minmax(0,1fr);gap:17px;margin:16px auto;padding:0 18px;max-width:1600px;align-items:start}
+.anaGrid .panel{border-radius:10px;overflow:hidden}
+#analysisProps{max-height:calc(100vh - 150px);overflow-y:auto}
+#anaContent{padding:16px 20px}
+#analysisMain{min-width:0}
+#analytics .values{padding:13px 18px;margin-bottom:12px;background:white}
+#analytics .values b{font-size:22px}
+#legacy{margin-top:12px}
+#shell button.objectRow{justify-content:flex-start;width:100%;padding:6px 8px;text-align:left}
+#shell .objectRow.active{background:var(--tint);color:var(--accent)}
+#shell .objectRow .partIcon{height:27px}
+@media(max-width:1190px){
+ #shell{--pad:12px}#workspace{grid-template-columns:184px minmax(0,1fr) 251px}#mast{padding:0 14px;gap:10px}#workTabs{gap:2px;margin-left:7px}#fileActions{gap:5px}
+ .values>div{padding:0 9px}.values b{font-size:20px}#insTabs{gap:0;padding:0 6px}.formGrid{gap:4px}
+ #benchBar .dim{display:none}#catalogBody .lib{gap:6px}#overview{padding:11px 12px}#insTabs button{font-size:12px}
+}
+@media(max-width:1000px){
+ #workspace{grid-template-columns:159px minmax(0,1fr) 228px}#shell{--pad:10px}
+ #fileActions .captionBtn,#fileActions .sep,.lessImportant,.lib .icon,#benchBar .sep{display:none}
+ #workTabs button{font-size:13px;padding:6px}#benchBar{gap:0}
+ #catalogBody{padding:0 4px}#libTabs{margin:0 5px}#shell .switcher button{padding:4px}
+ .values b{font-size:17px}.values small{font-size:10px}.values>div{padding:0 6px;font-size:11px}
+ #overview{min-height:125px}.formGrid .inset em{display:none}#insTabs button{padding:0 5px}
+}
+@media(max-width:820px){
+ #mast{height:auto;flex-wrap:wrap;padding:9px 12px 0;gap:8px}.logo{font-size:19px}
+ #workTabs{order:3;width:100%;justify-content:space-around;height:39px;margin:0}
+ #workspace{height:auto;grid-template-columns:38% 62%;min-height:0}
+ .centerPane{grid-column:1/-1;grid-row:1;min-height:min(660px,78vh);border-bottom:1px solid var(--line)}
+ .inspector,.catalog{height:510px}.inspector{border:0}#infoLine{gap:8px;overflow:hidden}
+ .anaGrid{grid-template-columns:1fr;padding:0 7px;margin:9px auto}#analysisMain{grid-row:1}
+ .analysisBar{padding:0 5px;gap:0;overflow:auto}#anaContent{padding:12px}
+ #readXY,.analysisBar .minor{display:none}.stageArea{min-height:340px}
+ .formGrid{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}
+ #shell .toolrow{flex-wrap:wrap}.propBlock .partIcon{display:none}
+ #shell #benchBar .titleBtn{max-width:40%;font-size:13px}#infoLine .flex{white-space:nowrap}
+}
+@media(max-width:520px){#fileActions .optional,.summaryTitle .badgeLine,.analysisBar .tab .icon{display:none}#fileActions{gap:2px}#mast{gap:2px}#shell #fileActions button{padding:5px}#shell .lib{font-size:12px}#catalogBody .lib{gap:4px}.lib .partIcon{width:25px}#libTabs button{font-size:11px}#overview .values,#analytics .values{grid-template-columns:1fr 1fr;row-gap:8px}#overview .values .spark{display:none}.values>div:nth-child(3){border:none;padding-left:0}#shell #insTabs button{font-size:11px;padding:0 2px}#shell #viewTools .bare{padding:3px 6px}#shell #benchBar .ico{padding:4px}#shell #benchBar .titleBtn{font-size:12px}#benchBar{height:46px}#shell .propBlock{padding:10px 8px}.fieldRow{font-size:12px}.inset em{font-size:10px}#shell #mapTools button{font-size:11px;padding:2px 4px}}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoloLab · 光学实验台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<div id="shell">
+ <div id="mast">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="svgDefs"></svg>
+  <div class="logo"><svg viewBox="0 0 36 36" width="33" height="33"><rect width="36" height="36" rx="9" fill="#087972"/><path stroke="#91efe0" stroke-width="1.9" fill="none" d="M6 20 16 7M9 26 23 8M16 28 30 10"/><path stroke="white" stroke-width="2.5" d="M5 14 31 22"/></svg>HoloLab</div>
+  <div id="workTabs"></div>
+  <div class="grow"></div><div id="fileActions"></div>
+ </div>
+ <div id="workspace">
+  <section class="catalog">
+   <div class="ctitle">资源库<button class="ico" data-do="custom" title="新建自定义元件" data-icon="plus"></button></div>
+   <div id="libTabs" class="switcher"></div>
+   <label class="search"><span data-icon="search"></span><input type="search" id="query" autocomplete="off" placeholder="搜索元件或型号"></label>
+   <div id="catalogBody"></div>
+  </section>
+  <div class="centerPane">
+   <div id="benchBar"></div>
+   <div class="stageArea">
+    <div id="flat"></div><div id="perspective" hidden></div>
+    <div id="viewTools"></div><div id="mapTools"></div><div id="readXY"></div>
+   </div>
+   <div id="overview"></div>
+  </div>
+  <section class="inspector"><div id="insTabs"></div><div id="attributes"></div></section>
+ </div>
+ <div id="infoLine"></div>
+ <div id="analytics" hidden></div>
+</div>
+<main id="legacy" hidden>
+<div class="note">独立的 v2 论文对照实验 · 此处调整的示意光路不会修改面包板。需要查看实际布局的计算结果，请切回“仿真分析”。</div>
+<header>
+ <div class="brand"><svg width="44" height="44" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#006e65"/><path d="M7 28 21 9M12 34 30 9M20 36 36 14M28 36 39 21" stroke="#aaefe1" stroke-width="2.7"/><path d="M6 21 40 26" stroke="white" stroke-width="2.5"/></svg>
+ <div><h1>空间偏振全息光刻</h1><span class="sub">小周期光栅  /  固体浸没式曝光</span></div></div>
+ <div class="actions">
+ <label class="preset"><select id="examples" aria-label="选择实验预设">
+ <option value="trace">论文光路 · 正向追迹</option><option value="ideal">图 3.9 · 180 nm 抗驻波</option>
+ <option value="zero">图 3.9 · 共面基准</option><option value="blind">对照 · 不加双孔光阑</option>
+ <option value="noecho">对照 · 无基底反射</option><option value="swap">诊断 · 交换两角试算</option>
+ <option value="custom" disabled>自定义参数</option></select></label>
+ <button id="reset">恢复默认</button>
+ <button id="load">导入参数</button><input hidden type="file" accept=".json" id="file">
+ <button class="primary" id="download">导出结果 ↓</button>
+ </div>
+</header>
+<section class="panel rail">
+<div class="row"><h2>加工光路</h2><span class="muted">点击元件调参 · 光路展开示意</span><span class="grow"></span><button class="link" id="help">论文依据与模型边界 ↗</button></div>
+<div class="scroll"><div id="optics"></div></div>
+</section>
+<div id="notice" role="alert" hidden></div>
+<div class="board">
+ <aside class="panel">
+  <div id="sideTitle"></div><div id="controls"></div>
+  <div id="portview"></div>
+  <div class="small" id="sideInfo"></div>
+ </aside>
+ <article>
+  <div class="panel kpis" id="figures"></div>
+  <section class="panel results">
+   <nav id="views">
+   <button data-view="field">胶内光场</button><button data-view="compare">抗驻波对照</button>
+   <button data-view="surface">加工形貌</button><button data-view="path">逐层追迹</button>
+   <button data-view="report">论文核对</button></nav>
+   <div id="view"></div>
+  </section>
+ </article>
+</div>
+<footer><span>吕浩 ·《基于空间偏振调制抗驻波的全息光刻小周期光栅研究》 第 2–4 章</span><span>本地计算 · 参数与结果仅保存在本机</span></footer>
+</main>
+<dialog id="exportBox">
+ <div class="row"><h2>导出本次仿真</h2><span class="grow"></span><button id="closeBox">关闭</button></div>
+ <div id="files"></div>
+</dialog>
+<div role="status" hidden id="toast"></div>
+<dialog id="popup"></dialog>
+<input hidden id="openProject" type="file" accept=".json">
+<div id="statusTip" role="status" hidden></div>
+<script src="model.js"></script>
+<script src="rail.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+<script src="bench-engine.js"></script>
+<script src="spatial.js"></script>
+<script src="project.js"></script>
+<script src="drawing.js"></script>
+<script src="analysis.js"></script>
+<script src="studio.js"></script>
+</body></html>
