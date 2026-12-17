@@ -16,6 +16,8 @@ HoloLab 支持在虚拟面包板上摆放光学元件，按位置、角度和有
 
 ## 目录与版本
 
+团队成员请先阅读[协作指南](.github/CONTRIBUTING.md)。从最新的 `main` 创建任务分支，通过 [Pull Request](https://github.com/HaoYuanxinn/HoloLab/pulls) 复核和合并。合并后其他成员同步 `main` 即可取得更新。
+
 | 目录 | 用途 |
 | --- | --- |
 | [HoloLab_v3](HoloLab_v3/) | 当前开发版本。包含面包板、三维预览、光场和工艺模型、测试及离线单页。 |
